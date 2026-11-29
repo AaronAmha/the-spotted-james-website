@@ -151,7 +151,7 @@
 
     <article class="home-tonight__card">
       <div class="home-tonight__card-day">Friday</div>
-      <div class="home-tonight__card-title">LIVE<br/>DJ SET</div>
+      <div class="home-tonight__card-title" data-dj-night="Friday">LIVE<br/>DJ SET</div>
       <div class="home-tonight__card-time">10PM — CLOSE</div>
     </article>
 
@@ -316,7 +316,7 @@
       a.innerHTML =
         (k === 0 ? '<span class="event-card__today-tag">Tonight</span>' : '') +
         '<div class="home-tonight__card-day">' + n.day + '</div>' +
-        '<div class="home-tonight__card-title">' + n.title + '</div>' +
+        '<div class="home-tonight__card-title"' + (n.day === 'Friday' ? ' data-dj-night="Friday"' : '') + '>' + n.title + '</div>' +
         '<div class="home-tonight__card-time">' + n.line + '</div>';
       holder.appendChild(a);
     }
@@ -368,5 +368,6 @@
     document.addEventListener('focusout', function(e){ if (typing(e.target)) document.body.classList.remove('is-typing'); });
   })();
 </script>
+<script src="assets/dj-calendar.js" defer></script>
 </body>
 </html>
