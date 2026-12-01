@@ -290,7 +290,7 @@
       { day: 'Friday',    title: 'DJ SET<br/>HIGH ENERGY', line: 'Happy Hour 4–7PM · DJ 10PM',        href: 'events.html' },
       { day: 'Saturday',  title: 'SPOTTED<br/>SATURDAYS <span style="color:var(--neon);font-size:18px;">★★</span>', line: 'Happy Hour 4–7PM · 10PM — Close', href: 'events.html' }
     ];
-    // The bar is open until 2AM, so before 4AM Boulder time it is still "last night".
+    // The bar closes at 2AM, so the new day starts at 2AM Boulder time; before that it is still "last night".
     function barNightIndex(){
       try {
         var wd, h;
@@ -298,10 +298,10 @@
           .formatToParts(new Date()).forEach(function(x){ if (x.type === 'weekday') wd = x.value; if (x.type === 'hour') h = +x.value; });
         var i = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(wd);
         if (i < 0) throw 0;
-        return h < 4 ? (i + 6) % 7 : i;
+        return h < 2 ? (i + 6) % 7 : i;
       } catch (e) {
         var d = new Date();
-        return d.getHours() < 4 ? (d.getDay() + 6) % 7 : d.getDay();
+        return d.getHours() < 2 ? (d.getDay() + 6) % 7 : d.getDay();
       }
     }
 
