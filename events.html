@@ -197,7 +197,7 @@
   // Highlight + enlarge today's event card
   (function(){
     var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    // The bar is open until 2AM, so before 4AM Boulder time it is still "last night".
+    // The bar closes at 2AM, so the new day starts at 2AM Boulder time; before that it is still "last night".
     function barNightIndex(){
       try {
         var wd, h;
@@ -205,11 +205,25 @@
           .formatToParts(new Date()).forEach(function(x){ if (x.type === 'weekday') wd = x.value; if (x.type === 'hour') h = +x.value; });
         var i = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(wd);
         if (i < 0) throw 0;
-        return h < 4 ? (i + 6) % 7 : i;
+        return h < 2 ? (i + 6) % 7 : i;
       } catch (e) {
         var d = new Date();
-        return d.getHours() < 4 ? (d.getDay() + 6) % 7 : d.getDay();
+        return d.getHours() < 2 ? (d.getDay() + 6) % 7 : d.getDay();
       }
+    }
+    // Bring tonight's card into view, just under the sticky nav, if it is below the fold.
+    // Skipped when the URL targets a section or the browser restored an earlier scroll position.
+    function scrollToCard(card){
+      if (location.hash) return;
+      window.addEventListener('load', function(){
+        if (window.scrollY > 0) return;
+        var rect = card.getBoundingClientRect();
+        if (rect.bottom <= window.innerHeight) return;
+        var nav = document.querySelector('.nav');
+        var offset = (nav ? nav.offsetHeight : 0) + 16;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: rect.top + window.scrollY - offset, behavior: reduce ? 'auto' : 'smooth' });
+      });
     }
     var today = days[barNightIndex()];
     var cards = document.querySelectorAll('#this-week .event-card');
@@ -221,6 +235,7 @@
         tag.className = 'event-card__today-tag';
         tag.textContent = 'Tonight';
         cards[i].querySelector('.event-card__body').insertBefore(tag, cards[i].querySelector('.event-card__day'));
+        scrollToCard(cards[i]);
         break;
       }
     }
