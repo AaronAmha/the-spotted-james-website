@@ -3092,3 +3092,14 @@ a.home-tonight__card:hover { border-color: rgba(46,168,255,0.45); }
 }
 
 .about-text + .about-text { margin-top: 12px; }
+.about-card__link {
+  margin-top: 14px;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--neon);
+  text-decoration: none;
+  padding: 6px 0;
+}
+.about-card__link:hover { text-decoration: underline; }
