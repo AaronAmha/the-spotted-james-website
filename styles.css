@@ -3126,3 +3126,31 @@ a.home-tonight__card:hover { border-color: rgba(46,168,255,0.45); }
   padding: 6px 0;
 }
 .about-card__link:hover { text-decoration: underline; }
+
+/* "Copied the email address" note from assets/email-links.js */
+.email-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 200;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border: 1px solid var(--neon);
+  border-radius: 10px;
+  background: rgba(4, 6, 12, 0.94);
+  box-shadow: 0 0 18px rgba(46,168,255,0.35);
+  color: var(--bone);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .2s, transform .2s;
+}
+.email-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+/* sit above the phone action bar */
+body.has-action-bar .email-toast { bottom: calc(72px + env(safe-area-inset-bottom)); }
+
