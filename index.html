@@ -145,7 +145,7 @@
     <div class="home-tonight__cards">
     <article class="home-tonight__card">
       <div class="home-tonight__card-day">Thursday</div>
-      <div class="home-tonight__card-title">THIRSTY<br/>THURSDAY</div>
+      <div class="home-tonight__card-title" data-dj-night="Thursday" data-dj-add>THIRSTY<br/>THURSDAY</div>
       <div class="home-tonight__card-time">10PM — CLOSE</div>
     </article>
 
@@ -157,7 +157,7 @@
 
     <article class="home-tonight__card">
       <div class="home-tonight__card-day">Saturday</div>
-      <div class="home-tonight__card-title">SPOTTED<br/>SATURDAYS <span style="color:var(--neon);font-size:18px;">★★</span></div>
+      <div class="home-tonight__card-title" data-dj-night="Saturday" data-dj-add>SPOTTED<br/>SATURDAYS <span style="color:var(--neon);font-size:18px;">★★</span></div>
       <div class="home-tonight__card-time">10PM — CLOSE</div>
     </article>
     </div>
@@ -316,7 +316,7 @@
       a.innerHTML =
         (k === 0 ? '<span class="event-card__today-tag">Tonight</span>' : '') +
         '<div class="home-tonight__card-day">' + n.day + '</div>' +
-        '<div class="home-tonight__card-title"' + (n.day === 'Friday' ? ' data-dj-night="Friday"' : '') + '>' + n.title + '</div>' +
+        '<div class="home-tonight__card-title"' + (n.day === 'Friday' ? ' data-dj-night="Friday"' : (n.day === 'Thursday' || n.day === 'Saturday') ? ' data-dj-night="' + n.day + '" data-dj-add' : '') + '>' + n.title + '</div>' +
         '<div class="home-tonight__card-time">' + n.line + '</div>';
       holder.appendChild(a);
     }
