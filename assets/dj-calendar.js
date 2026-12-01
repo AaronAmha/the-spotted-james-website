@@ -10,8 +10,8 @@
  * it is fine for it to sit in this file.
  */
 (function () {
-  var CALENDAR_ID = ''; // e.g. abc123@group.calendar.google.com
-  var API_KEY = '';     // Google Cloud API key, Calendar API only
+  var CALENDAR_ID = 'a171f422a3ca041787ee505e07a4b5bd58625b010b09f8a9fb7b0fca33eedfd8@group.calendar.google.com'; // "TSJ DJs" Google Calendar
+  var API_KEY = 'AIzaSyAYRgWMizfwfMPbrcFszUlUlUlGG_T-YbU'; // restricted to thespottedjames.com + Calendar API
   if (!CALENDAR_ID || !API_KEY || !window.fetch) return;
 
   var TZ = 'America/Denver';
