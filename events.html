@@ -105,7 +105,7 @@
       <article class="event-card">
         <div class="event-card__body">
           <div class="event-card__day">Thursday</div>
-          <div class="event-card__title">THIRSTY<br/>THURSDAY</div>
+          <div class="event-card__title" data-dj-night="Thursday" data-dj-add>THIRSTY<br/>THURSDAY</div>
           <div class="event-card__time">College Night · 10PM — CLOSE</div>
           <ul class="event-card__deals">
             <li><span class="price">$4</span> Wells &amp; Pickle shots</li>
@@ -119,7 +119,7 @@
       <article class="event-card">
         <div class="event-card__body">
           <div class="event-card__day">Friday</div>
-          <div class="event-card__title">DJ SET<br/>HIGH ENERGY</div>
+          <div class="event-card__title" data-dj-night="Friday">LIVE<br/>DJ SET</div>
           <div class="event-card__time">Happy Hour 4–7PM · DJ 10PM — CLOSE</div>
           <ul class="event-card__deals">
             <li><span class="price">$4</span> Wells &amp; Labatt Blue</li>
@@ -132,7 +132,7 @@
       <article class="event-card">
         <div class="event-card__body">
           <div class="event-card__day">Saturday</div>
-          <div class="event-card__title">SPOTTED SATURDAYS <span style="color:var(--neon); letter-spacing:0; font-size:18px;">★★</span></div>
+          <div class="event-card__title" data-dj-night="Saturday" data-dj-add>SPOTTED SATURDAYS <span style="color:var(--neon); letter-spacing:0; font-size:18px;">★★</span></div>
           <div class="event-card__time">Happy Hour 4–7PM · 10PM — CLOSE</div>
           <ul class="event-card__deals">
             <li><span class="price">$4</span> Wells &amp; Labatt Blue</li>
@@ -322,5 +322,6 @@
     document.addEventListener('focusout', function(e){ if (typing(e.target)) document.body.classList.remove('is-typing'); });
   })();
 </script>
+<script src="assets/dj-calendar.js" defer></script>
 </body>
 </html>

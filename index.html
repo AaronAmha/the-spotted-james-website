@@ -145,19 +145,19 @@
     <div class="home-tonight__cards">
     <article class="home-tonight__card">
       <div class="home-tonight__card-day">Thursday</div>
-      <div class="home-tonight__card-title">THIRSTY<br/>THURSDAY</div>
+      <div class="home-tonight__card-title" data-dj-night="Thursday" data-dj-add>THIRSTY<br/>THURSDAY</div>
       <div class="home-tonight__card-time">10PM — CLOSE</div>
     </article>
 
     <article class="home-tonight__card">
       <div class="home-tonight__card-day">Friday</div>
-      <div class="home-tonight__card-title">DJ SET<br/>HIGH ENERGY</div>
+      <div class="home-tonight__card-title" data-dj-night="Friday">LIVE<br/>DJ SET</div>
       <div class="home-tonight__card-time">10PM — CLOSE</div>
     </article>
 
     <article class="home-tonight__card">
       <div class="home-tonight__card-day">Saturday</div>
-      <div class="home-tonight__card-title">SPOTTED<br/>SATURDAYS <span style="color:var(--neon);font-size:18px;">★★</span></div>
+      <div class="home-tonight__card-title" data-dj-night="Saturday" data-dj-add>SPOTTED<br/>SATURDAYS <span style="color:var(--neon);font-size:18px;">★★</span></div>
       <div class="home-tonight__card-time">10PM — CLOSE</div>
     </article>
     </div>
@@ -300,7 +300,7 @@
       { day: 'Tuesday',   title: 'TEQUILA<br/>TUESDAY',    line: '$3 off all tequila',                href: 'events.html' },
       { day: 'Wednesday', title: 'OPEN<br/>TONIGHT',       line: 'Full bar · 6PM–2AM',                href: 'drinks.html' },
       { day: 'Thursday',  title: 'THIRSTY<br/>THURSDAY',   line: 'College Night · 10PM — Close',      href: 'events.html' },
-      { day: 'Friday',    title: 'DJ SET<br/>HIGH ENERGY', line: 'Happy Hour 4–7PM · DJ 10PM',        href: 'events.html' },
+      { day: 'Friday',    title: 'LIVE<br/>DJ SET', line: 'Happy Hour 4–7PM · DJ 10PM',        href: 'events.html' },
       { day: 'Saturday',  title: 'SPOTTED<br/>SATURDAYS <span style="color:var(--neon);font-size:18px;">★★</span>', line: 'Happy Hour 4–7PM · 10PM — Close', href: 'events.html' }
     ];
     // The bar closes at 2AM, so the new day starts at 2AM Boulder time; before that it is still "last night".
@@ -329,7 +329,7 @@
       a.innerHTML =
         (k === 0 ? '<span class="event-card__today-tag">Tonight</span>' : '') +
         '<div class="home-tonight__card-day">' + n.day + '</div>' +
-        '<div class="home-tonight__card-title">' + n.title + '</div>' +
+        '<div class="home-tonight__card-title"' + (n.day === 'Friday' ? ' data-dj-night="Friday"' : (n.day === 'Thursday' || n.day === 'Saturday') ? ' data-dj-night="' + n.day + '" data-dj-add' : '') + '>' + n.title + '</div>' +
         '<div class="home-tonight__card-time">' + n.line + '</div>';
       holder.appendChild(a);
     }
@@ -381,5 +381,6 @@
     document.addEventListener('focusout', function(e){ if (typing(e.target)) document.body.classList.remove('is-typing'); });
   })();
 </script>
+<script src="assets/dj-calendar.js" defer></script>
 </body>
 </html>

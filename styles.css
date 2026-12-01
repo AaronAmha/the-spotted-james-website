@@ -561,6 +561,16 @@ button { font-family: inherit; cursor: pointer; }
   line-height: 1;
   margin-bottom: 6px;
 }
+/* DJ name under a night's title, filled in from the DJ calendar (assets/dj-calendar.js) */
+.dj-line {
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  color: var(--neon);
+  text-shadow: 0 0 6px rgba(46,168,255,0.5);
+  margin: -2px 0 8px;
+}
 .event-card__time {
   font-family: var(--sans);
   font-size: 10px;
