@@ -5,8 +5,10 @@
  *   - Friday's "LIVE DJ SET" title is replaced with "DJ JOHN FERRARI".
  *   - Thursday and Saturday (data-dj-add) keep their night name and get a
  *     "DJ JOHN FERRARI" line under it.
- * No event that night, or the calendar can't be reached: nothing changes.
- * Events starting before 4AM count for the night before (bar runs to 2AM).
+ * Names only show on the day of that night (from 4AM until 4AM the next
+ * morning, as the bar runs to 2AM), never ahead of time. No event that night,
+ * or the calendar can't be reached: nothing changes.
+ * Events starting before 4AM count for the night before.
  *
  * The calendar must be public ("See all event details"), and the API key is
  * restricted to thespottedjames.com and the Calendar API in Google Cloud, so
@@ -30,19 +32,13 @@
     return t.toISOString().slice(0, 10);
   }
 
-  // The coming date of each DJ night: tonight if it's that night, else the next one.
-  var DAYS = { Thursday: 4, Friday: 5, Saturday: 6 };
-  function targets() {
-    var tonight = barNight(new Date());
-    var t = tonight.split('-').map(Number);
-    var base = new Date(Date.UTC(t[0], t[1] - 1, t[2]));
-    var out = {};
-    Object.keys(DAYS).forEach(function (day) {
-      var ahead = (DAYS[day] - base.getUTCDay() + 7) % 7;
-      out[day] = new Date(base.getTime() + ahead * 864e5).toISOString().slice(0, 10);
-    });
-    return out;
-  }
+  // Only tonight's DJ is shown, and only on a DJ night.
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var DJ_NIGHTS = ['Thursday', 'Friday', 'Saturday'];
+  var tonight = barNight(new Date());
+  var t = tonight.split('-').map(Number);
+  var night = DAYS[new Date(Date.UTC(t[0], t[1] - 1, t[2])).getUTCDay()];
+  if (DJ_NIGHTS.indexOf(night) < 0) return;
 
   function apply(names) {
     document.querySelectorAll('[data-dj-night]').forEach(function (el) {
@@ -67,12 +63,10 @@
     });
   }
 
-  var want = targets();
-  var stamp = want.Thursday + want.Friday + want.Saturday;
 
   try {
     var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (c && c.stamp === stamp && Date.now() - c.at < CACHE_MS) { apply(c.names); return; }
+    if (c && c.tonight === tonight && Date.now() - c.at < CACHE_MS) { apply(c.names); return; }
   } catch (e) { /* no storage, just fetch */ }
 
   var now = Date.now();
@@ -80,25 +74,22 @@
     '?key=' + encodeURIComponent(API_KEY) +
     '&singleEvents=true&orderBy=startTime&maxResults=100' +
     '&timeMin=' + encodeURIComponent(new Date(now - 864e5).toISOString()) +
-    '&timeMax=' + encodeURIComponent(new Date(now + 9 * 864e5).toISOString());
+    '&timeMax=' + encodeURIComponent(new Date(now + 2 * 864e5).toISOString());
 
   fetch(url)
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
-      var lists = {};
+      var list = [];
       (data.items || []).forEach(function (ev) {
         if (!ev.summary || !ev.start) return;
         var day = ev.start.date || barNight(new Date(ev.start.dateTime));
-        Object.keys(want).forEach(function (night) {
-          if (want[night] !== day) return;
-          var n = ev.summary.replace(/^\s*dj\s+/i, '').trim();
-          var l = lists[night] = lists[night] || [];
-          if (n && l.indexOf(n) < 0) l.push(n);
-        });
+        if (day !== tonight) return;
+        var n = ev.summary.replace(/^\s*dj\s+/i, '').trim();
+        if (n && list.indexOf(n) < 0) list.push(n);
       });
       var names = {};
-      Object.keys(lists).forEach(function (k) { names[k] = lists[k].join(' + '); });
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ stamp: stamp, names: names, at: Date.now() })); } catch (e) {}
+      if (list.length) names[night] = list.join(' + ');
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ tonight: tonight, names: names, at: Date.now() })); } catch (e) {}
       apply(names);
     })
     .catch(function () { /* keep the default titles */ });
