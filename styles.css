@@ -2738,6 +2738,54 @@ a.home-tonight__card:hover { border-color: rgba(46,168,255,0.45); }
 .home-spotted,
 .home-tonight { margin-top: 28px; gap: 16px; }
 .home-features { margin-top: 36px; gap: 16px; border-top: 0; }
+
+/* ---- homepage intro (plain-language who / where / what) ---- */
+.home-intro {
+  margin-top: 36px;
+  padding: 26px 28px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+          backdrop-filter: var(--glass-blur);
+}
+.home-intro__title {
+  font-family: var(--display);
+  font-size: clamp(26px, 3.4vw, 36px);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--bone);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.home-intro__copy {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--smoke);
+  max-width: 72ch;
+  margin-bottom: 10px;
+}
+.home-intro__links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 14px;
+  padding: 0;
+}
+.home-intro__links a {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neon);
+  text-decoration: none;
+  display: inline-block;
+  padding: 6px 0;
+}
+.home-intro__links a:hover { text-decoration: underline; }
 @media (min-width: 981px) {
   .home-spotted,
   .home-tonight { margin-top: 36px; }
@@ -3042,3 +3090,16 @@ a.home-tonight__card:hover { border-color: rgba(46,168,255,0.45); }
   }
   .footer { padding-left: 22px; padding-right: 22px; }
 }
+
+.about-text + .about-text { margin-top: 12px; }
+.about-card__link {
+  margin-top: 14px;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--neon);
+  text-decoration: none;
+  padding: 6px 0;
+}
+.about-card__link:hover { text-decoration: underline; }
