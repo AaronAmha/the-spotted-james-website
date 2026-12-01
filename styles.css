@@ -181,7 +181,9 @@ button { font-family: inherit; cursor: pointer; }
   gap: 12px;
   line-height: 1;
 }
+.nav__brand > picture { flex-shrink: 0; }  /* never squeeze the logo when the menu is tight */
 .nav__brand-mark {
+  flex-shrink: 0;
   width: 72px;
   height: 72px;
   border-radius: 50%;
@@ -303,6 +305,17 @@ button { font-family: inherit; cursor: pointer; }
 .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+/* Narrow desktop / zoomed-in browser: the full menu is tight here, so pull
+   everything in a little and keep each link on one line. */
+@media (min-width: 881px) and (max-width: 1180px) {
+  .nav { padding: 12px 20px; gap: 14px; }
+  .nav__brand { gap: 10px; }
+  .nav__brand-mark { width: 56px; height: 56px; }
+  .nav__brand-name { font-size: 24px; }
+  .nav__menu { gap: 14px; letter-spacing: 0.12em; }
+  .nav__menu a, .nav__cta { white-space: nowrap; }
+  .nav__cta { letter-spacing: 0.14em; padding: 10px 12px; }
+}
 @media (max-width: 880px) {
   .nav { padding: 12px 16px; gap: 10px; flex-wrap: wrap; }
   /* Let the <nav> wrapper's <ul> participate directly in the .nav flex row */
