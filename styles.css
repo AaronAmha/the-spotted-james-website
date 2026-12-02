@@ -367,6 +367,31 @@ button { font-family: inherit; cursor: pointer; }
   }
 }
 
+/* Desktop header that doesn't fit on one line (e.g. a browser minimum font
+   size makes the menu text much bigger): assets/nav-fit.js adds .nav--compact
+   and the header uses the phone menu button instead. Mirrors the 880px rules. */
+.nav.nav--compact { padding: 12px 16px; gap: 10px; flex-wrap: wrap; }
+.nav.nav--compact > nav { display: contents; }
+.nav.nav--compact .nav__toggle { display: flex; order: 3; width: 42px; height: 42px; padding: 9px; flex-shrink: 0; }
+.nav.nav--compact .nav__cta { order: 2; margin-left: auto; white-space: nowrap; flex-shrink: 0; padding: 9px 12px; letter-spacing: 0.16em; }
+.nav.nav--compact .nav__brand-name { white-space: nowrap; }
+.nav.nav--compact .nav__menu {
+  display: none; order: 4; flex-basis: calc(100% + 32px); width: calc(100% + 32px); max-width: none;
+  flex-direction: column; gap: 0;
+  margin: 8px -16px -12px; padding: 4px 0 8px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13px; letter-spacing: 0.16em;
+}
+.nav.nav--compact .nav__menu.is-open { display: flex; }
+.nav.nav--compact .nav__menu li { width: 100%; }
+.nav.nav--compact .nav__menu a { display: block; padding: 14px 18px; border-bottom: 1px solid var(--line-soft); white-space: normal; }
+.nav.nav--compact .nav__menu li:last-child a { border-bottom: none; }
+.nav.nav--compact .nav__menu a.active::after { display: none; }
+.nav.nav--compact .nav__menu a.active { background: rgba(46,168,255,0.08); border-left: 2px solid var(--neon); }
+/* used only while nav-fit.js measures the one-line width */
+.nav.nav--measure .nav__menu a,
+.nav.nav--measure .nav__cta { white-space: nowrap; }
+
 /* ============ PAGE LAYOUT ============ */
 .page {
   display: grid;
