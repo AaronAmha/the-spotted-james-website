@@ -3274,3 +3274,35 @@ body.has-action-bar .email-toast { bottom: calc(72px + env(safe-area-inset-botto
 .pool-faq__q { font-family: var(--display); font-size: 22px; letter-spacing: 0.04em; color: var(--bone); margin-bottom: 8px; font-weight: 400; }
 .pool-faq__a { font-family: var(--sans); font-size: 14px; line-height: 1.6; color: var(--smoke); }
 .pool-faq__a a { color: var(--neon); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== POOL POINTERS (home band, event cards) ===== */
+.home-pool {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 28px;
+}
+.home-pool__photo { margin: 0; min-height: 220px; }
+.home-pool__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; display: block; }
+.home-pool__copy {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 28px 30px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.home-pool__eyebrow {
+  font-family: var(--display); font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--neon); text-shadow: 0 0 6px rgba(46,168,255,0.55);
+}
+.home-pool__title { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4vw, 48px); line-height: 1; letter-spacing: 0.03em; color: var(--bone); margin: 4px 0 12px; }
+.home-pool__facts { font-family: var(--sans); font-size: 14.5px; line-height: 1.6; color: var(--smoke); margin-bottom: 18px; }
+@media (max-width: 760px) {
+  .home-pool { grid-template-columns: 1fr; }
+  .home-pool__photo { min-height: 0; aspect-ratio: 16 / 9; }
+  .home-pool__copy { padding: 22px; }
+}
+
+.event-card__pool {
+  display: inline-block; margin: 2px 0 8px;
+  font-family: var(--display); font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--neon); text-shadow: 0 0 6px rgba(46,168,255,0.5);
+}
+.event-card__pool:hover { text-decoration: underline; text-underline-offset: 3px; }
+
