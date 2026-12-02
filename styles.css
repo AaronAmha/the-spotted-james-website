@@ -388,6 +388,9 @@ button { font-family: inherit; cursor: pointer; }
 .nav.nav--compact .nav__menu li:last-child a { border-bottom: none; }
 .nav.nav--compact .nav__menu a.active::after { display: none; }
 .nav.nav--compact .nav__menu a.active { background: rgba(46,168,255,0.08); border-left: 2px solid var(--neon); }
+/* used only while nav-fit.js measures: no animations, so it reads final sizes
+   (the button animates its padding and letter spacing between layouts) */
+.nav.nav--probe, .nav.nav--probe * { transition: none !important; }
 /* used only while nav-fit.js measures the one-line width */
 .nav.nav--measure .nav__menu a,
 .nav.nav--measure .nav__cta { white-space: nowrap; }
