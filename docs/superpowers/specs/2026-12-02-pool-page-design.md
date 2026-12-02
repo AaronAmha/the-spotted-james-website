@@ -43,7 +43,7 @@ regular-run tournaments on Thursday and Sunday.
 4. APA leagues — 9-ball Mondays, 8-ball Tuesdays; how to join (Kevin).
 4b. When to play — the week guide (below).
 5. Photo — `assets/real/pool-crowd`.
-6. FAQ — "Is pool really free?", "Do I need to bring a cue?", "How do I join
+6. FAQ — "Is pool really free?", "Can I just walk in and play?", "How do I join
    a league?", "When are tournaments?" — also as FAQ structured data, plus
    `BarOrPub`/event-series data for the weekly tournaments, for search.
 
