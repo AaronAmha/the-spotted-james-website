@@ -97,7 +97,7 @@
     <form id="jobs-form" class="form-card" data-position="Barback" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="63626f14-3b8c-4067-8fdb-90b2c3025fb1" />
       <!-- Subject follows the chosen position (set by the script below) -->
-      <input type="hidden" name="subject" id="form-subject" value="Job Application — The Spotted James" />
+      <input type="hidden" name="subject" id="form-subject" value="Job Application | The Spotted James" />
       <input type="hidden" name="from_name" value="thespottedjames.com jobs page" />
       <input type="hidden" name="reason" value="Job Application" />
       <!-- Applicants land on the confirmation page with ?jobs=1, which asks for their resume -->
@@ -114,7 +114,7 @@
             <option value="" disabled selected>Choose one…</option>
             <option value="Bartender">Bartender</option>
             <option value="Barback">Barback</option>
-            <option value="Security / Door">Floor — Security / Door</option>
+            <option value="Security / Door">Floor: Security / Door</option>
             <option value="DJ">DJ</option>
             <option value="Promo / Social Media">Promo / Social Media</option>
             <option value="Other">Other</option>
@@ -124,7 +124,7 @@
         <div class="field"><label for="jf-email">Email</label><input id="jf-email" type="email" name="email" autocomplete="email" required /></div>
         <div class="field"><label for="jf-phone">Phone</label><input id="jf-phone" type="tel" name="phone" autocomplete="tel" required /></div>
         <div class="field field--full"><label for="jf-start">Earliest start date</label><input id="jf-start" type="date" name="earliest_start_date" /></div>
-        <div class="field field--full"><label for="jf-socials">Social links</label><input id="jf-socials" type="text" name="social_links" placeholder="Instagram / TikTok / LinkedIn — handles or links" required /></div>
+        <div class="field field--full"><label for="jf-socials">Social links</label><input id="jf-socials" type="text" name="social_links" placeholder="Instagram, TikTok or LinkedIn handles or links" required /></div>
         <div class="field field--full dj-only" hidden>
           <label for="jf-mix">Your mix</label>
           <input id="jf-mix" type="text" name="dj_mix_link" placeholder="SoundCloud / Mixcloud / Drive / Dropbox link" required disabled />
@@ -196,7 +196,7 @@
       var dj = position.value === 'DJ';
       djBox.hidden = !dj;
       djInput.disabled = !dj;           // disabled fields skip validation and stay out of the email
-      subject.value = 'Job Application' + (position.value ? ': ' + position.value : '') + ' — The Spotted James';
+      subject.value = 'Job Application' + (position.value ? ': ' + position.value : '') + ' | The Spotted James';
     }
     position.addEventListener('change', sync);
     sync();

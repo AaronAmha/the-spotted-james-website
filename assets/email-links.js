@@ -38,7 +38,7 @@
     if (!a) return;
     var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
     copy(addr).then(
-      function () { show('Copied ' + addr + ' — paste it into your email if nothing opened.'); },
+      function () { show('Copied ' + addr + '. Paste it into your email if nothing opened.'); },
       function () { show('Email us at ' + addr); }
     );
   });
