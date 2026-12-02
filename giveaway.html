@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<title>Event Giveaway — The Spotted James | Boulder</title>
+<title>Event Giveaway | The Spotted James | Boulder</title>
 <meta name="description" content="Enter The Spotted James event giveaway in Boulder. Drop your name, phone, and email for a shot at winning. Scan, sign up, good luck." />
 <meta name="author" content="The Spotted James" />
 <meta name="robots" content="noindex, follow" />
@@ -19,14 +19,14 @@
 
 <!-- OPEN GRAPH / SOCIAL -->
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Event Giveaway — The Spotted James" />
-<meta property="og:description" content="Sign up for our event giveaway. Name, phone, email — good luck." />
+<meta property="og:title" content="Event Giveaway | The Spotted James" />
+<meta property="og:description" content="Sign up for our event giveaway. Name, phone, email. Good luck." />
 <meta property="og:url" content="https://thespottedjames.com/giveaway.html" />
 <meta property="og:site_name" content="The Spotted James" />
 <meta property="og:image" content="https://thespottedjames.com/assets/real/dancefloor-hands.jpg" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Event Giveaway — The Spotted James" />
+<meta name="twitter:title" content="Event Giveaway | The Spotted James" />
 <meta name="twitter:description" content="Sign up for our event giveaway. Good luck." />
 <meta name="twitter:image" content="https://thespottedjames.com/assets/real/dancefloor-hands.jpg" />
 
@@ -167,7 +167,7 @@
     <section style="text-align:center;">
       <picture><source srcset="assets/horse-logo.webp" type="image/webp" /><img src="assets/horse-logo.jpg" class="gv-logo" alt="The Spotted James" width="108" height="108" decoding="async" /></picture>
       <h1 class="page__title">EVENT<br/>GIVEAWAY</h1>
-      <p class="page__lead">Sign up for our event giveaway. Drop your name, phone, and email below for a shot at winning — takes a second, and we'll reach out if you're our lucky Spotted.</p>
+      <p class="page__lead">Sign up for our event giveaway. Drop your name, phone, and email below for a shot at winning. It takes a second, and we'll reach out if you're our lucky Spotted.</p>
     </section>
 
     <section aria-labelledby="gv-form-h" style="margin-top:8px;">
@@ -223,7 +223,7 @@
         <!-- Success ("GOOD LUCK!") — revealed after a successful entry -->
         <div id="giveaway-success" class="gv-success" role="status" aria-live="polite" tabindex="-1">
           <div class="gv-success__big">GOOD LUCK!</div>
-          <p class="gv-success__sub">You're in. Keep an eye on your email — we'll reach out if you're our winner.</p>
+          <p class="gv-success__sub">You're in. Keep an eye on your email. We'll reach out if you're our winner.</p>
         </div>
       </form>
 
@@ -314,13 +314,13 @@
 
       hide(errorEl);
       if (!name || !email)     return fail('Please fill in your name and email.');
-      if (!validEmail(email))  return fail('That email doesn’t look right — please check it.');
+      if (!validEmail(email))  return fail('That email doesn’t look right. Please check it.');
       // Phone is optional; only validate it when one was actually given.
-      if (phone && !validPhone(phone)) return fail('That phone number doesn’t look right — leave it blank if you’d rather not share it.');
-      if (age && !age.checked) return fail('This giveaway is 21+ — please confirm your age.');
+      if (phone && !validPhone(phone)) return fail('That phone number doesn’t look right. Leave it blank if you’d rather not share it.');
+      if (age && !age.checked) return fail('This giveaway is 21+. Please confirm your age.');
       if (!SCRIPT_URL || SCRIPT_URL.indexOf('PASTE_YOUR') === 0) {
         console.error('[giveaway] SCRIPT_URL is not set. Paste your Apps Script /exec URL.');
-        return fail('Signups aren’t live yet — please try again soon.');
+        return fail('Signups aren’t live yet. Please try again soon.');
       }
 
       setSubmitting(true);

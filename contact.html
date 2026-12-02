@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<title>Contact The Spotted James | Boulder Bar — Email or DM</title>
+<title>Contact The Spotted James | Boulder Bar | Email or DM</title>
 <meta name="description" content="Email thespottedjames@gmail.com or DM @thespottedjames on Instagram. Open Mon–Thu 6PM–2AM and Fri–Sun 4PM–2AM in downtown Boulder." />
 <meta name="keywords" content="contact Boulder bar, The Spotted James email, The Spotted James Instagram" />
 <meta name="author" content="The Spotted James" />
@@ -135,7 +135,7 @@
     <form id="contact-form" class="form-card" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="63626f14-3b8c-4067-8fdb-90b2c3025fb1" />
       <!-- Subject is set dynamically from the "Reason" dropdown by the script below -->
-      <input type="hidden" name="subject" id="form-subject" value="New Contact Message — The Spotted James" />
+      <input type="hidden" name="subject" id="form-subject" value="New Contact Message | The Spotted James" />
       <input type="hidden" name="from_name" value="thespottedjames.com contact form" />
       <input type="hidden" name="redirect" id="form-redirect" value="https://thespottedjames.com/confirmation.html" />
       <!-- Honeypot spam trap (must stay empty) -->
@@ -176,7 +176,7 @@
         <div class="field jobs-only djsub-only"><label for="jf-phone">Phone</label><input id="jf-phone" type="tel" name="phone" autocomplete="tel" required disabled /></div>
         <div class="field jobs-only djsub-only"><label for="jf-availability">Availability</label><input id="jf-availability" type="text" name="availability" placeholder="e.g. Thu–Sat nights, weekends" required disabled /></div>
         <div class="field jobs-only"><label for="jf-start">Earliest start date</label><input id="jf-start" type="date" name="earliest_start_date" disabled /></div>
-        <div class="field field--full jobs-only djsub-only"><label for="jf-socials">Social links</label><input id="jf-socials" type="text" name="social_links" placeholder="Instagram / TikTok / LinkedIn — handles or links" required disabled /></div>
+        <div class="field field--full jobs-only djsub-only"><label for="jf-socials">Social links</label><input id="jf-socials" type="text" name="social_links" placeholder="Instagram, TikTok or LinkedIn handles or links" required disabled /></div>
         <div class="field field--full dj-only djsub-only">
           <label for="jf-mix">Your mix</label>
           <input id="jf-mix" type="text" name="dj_mix_link" placeholder="SoundCloud / Mixcloud / Drive / Dropbox link" required disabled />
@@ -247,7 +247,7 @@
       }
       // Decode the &amp; back to & for a clean email subject line
       label = label.replace(/&amp;/g, '&');
-      subject.value = label + ' — The Spotted James';
+      subject.value = label + ' | The Spotted James';
     }
 
     // Job applicants get sent to the confirmation page with ?jobs=1 so it can
