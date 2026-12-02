@@ -38,10 +38,10 @@ regular-run tournaments on Thursday and Sunday.
    "Get Directions" and "Tournament Nights".
 2. Three quick facts — Free tables · APA 8-ball & 9-ball leagues · Thursday &
    Sunday tournaments.
-3. Tournaments — Thursday and Sunday cards: start/sign-up time, format, entry,
-   payout (as the bar confirms). "Run by our regulars — just show up."
-4. APA leagues — we host 8-ball and 9-ball; how to join (link/contact for the
-   local APA league).
+3. Tournaments — Thursday and Sunday cards (facts below). "Run by our
+   regulars — just show up."
+4. APA leagues — 9-ball Mondays, 8-ball Tuesdays; how to join (Kevin).
+4b. When to play — the week guide (below).
 5. Photo — `assets/real/pool-crowd`.
 6. FAQ — "Is pool really free?", "Do I need to bring a cue?", "How do I join
    a league?", "When are tournaments?" — also as FAQ structured data, plus
@@ -61,8 +61,20 @@ regular-run tournaments on Thursday and Sunday.
 Copy wording, section order details, and exact styling within the site's
 existing look.
 
-## Open facts (from the bar)
-- How many tables; free all night or any limits (e.g. time limits when busy).
-- Tournaments: start and sign-up time, format (8-ball / 9-ball), entry fee,
-  payout.
-- APA: league nights, and the link or contact for joining.
+## Facts (from the bar, 2026-12-02)
+- **Tables:** 4, free all night every night, first come first served.
+- **Busy times:** Mon–Tue 6–10PM (APA leagues), Thu 6–10PM (tournament),
+  Sun 7–10PM (tournament uses 2 of the 4 tables), and 10PM–2AM Thu–Sat (the
+  bar's busiest hours).
+- **Tournaments:** Sunday 7PM, $15 entry, free practice from 4PM. Thursday
+  6PM, format rotates, entry set by the host (not on the page until
+  confirmed). Payouts split among the top 3, top lady, and similar.
+- **APA:** 9-ball league Mondays, 8-ball league Tuesdays (6–10PM). Contact:
+  Kevin — contact details to come; until then "ask for Kevin at the bar, or
+  message us and we'll connect you" (links to contact page).
+- Bar hours for context: Mon–Thu 6PM–2AM, Fri–Sun 4PM–2AM.
+
+## Added after the facts (my call)
+- **"When to play" week guide** on the pool page, Mon–Sun: when tables are
+  usually open vs. taken (leagues, tournaments, late-night crowd). Wednesday
+  is the open night. Helps people pick a time to come in.
