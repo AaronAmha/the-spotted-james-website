@@ -33,8 +33,40 @@
     return need <= room + 1;
   }
 
+  // How many lines an element's text sits on, as drawn.
+  function lines(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var tops = [];
+    [].forEach.call(r.getClientRects(), function (q) {
+      if (q.width < 1) return;
+      var t = Math.round(q.top);
+      if (!tops.some(function (x) { return Math.abs(x - t) < 4; })) tops.push(t);
+    });
+    return tops.length;
+  }
+
+  // Safety net: look at the full desktop header as actually drawn. Any menu
+  // link or "Get Directions" on two lines, overlaps, or overflow means it
+  // doesn't fit, whatever the width estimate said (e.g. a far browser zoom-out
+  // that keeps small text from shrinking).
+  function drawnBadly() {
+    var was = nav.classList.contains('nav--compact');
+    nav.classList.remove('nav--compact');
+    var links = menu.querySelectorAll('a'), bad = false;
+    for (var i = 0; i < links.length && !bad; i++) if (lines(links[i]) > 1) bad = true;
+    if (!bad && cta && lines(cta) > 1) bad = true;
+    if (!bad && nav.scrollWidth > nav.clientWidth + 1) bad = true;
+    if (!bad && links.length) {
+      var first = links[0].getBoundingClientRect(), last = links[links.length - 1].getBoundingClientRect();
+      if (nav.querySelector('.nav__brand-text').getBoundingClientRect().right > first.left + 1) bad = true;
+      if (cta && last.right > cta.getBoundingClientRect().left + 1) bad = true;
+    }
+    if (was) nav.classList.add('nav--compact');
+    return bad;
+  }
+
   function update() {
-    var compact = desktop.matches && !fits();
+    var compact = desktop.matches && (!fits() || drawnBadly());
     if (compact === nav.classList.contains('nav--compact')) return;
     nav.classList.toggle('nav--compact', compact);
     if (!compact) {
@@ -55,5 +87,10 @@
   window.addEventListener('resize', schedule);
   if (desktop.addEventListener) desktop.addEventListener('change', schedule);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  // re-check when the header's own text changes size (fonts, zoom, text settings)
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(schedule);
+    ro.observe(brand); if (cta) ro.observe(cta);
+  }
   window.addEventListener('load', schedule);
 })();
