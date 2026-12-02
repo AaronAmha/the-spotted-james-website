@@ -2914,8 +2914,10 @@ a.home-tonight__card:hover { border-color: rgba(46,168,255,0.45); }
   .home-hero__headline span,
   .home-hero__headline strong { display: inline; margin: 0; }
   .home-hero__headline strong::after { content: "\A"; white-space: pre; }
-  .home-hero__buttons { flex-direction: row; max-width: none; }
-  .home-hero__buttons .btn { width: auto; }
+  /* side by side when they fit; the second drops below if the text is
+     bigger (e.g. a browser minimum font size), so neither leaves the panel */
+  .home-hero__buttons { flex-direction: row; flex-wrap: wrap; max-width: none; }
+  .home-hero__buttons .btn { width: auto; max-width: 100%; white-space: normal; }
 }
 @media (max-width: 880px) {
   /* photo banner on top, glass panel overlapping its bottom edge */
