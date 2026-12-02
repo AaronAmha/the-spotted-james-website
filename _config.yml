@@ -1,0 +1,3 @@
+# GitHub Pages build settings.
+# docs/ holds internal design notes and build plans; keep them off the live site.
+exclude: [docs]
