@@ -66,7 +66,10 @@
   }
 
   function update() {
+    // measure with animations off so a half-finished transition can't skew it
+    nav.classList.add('nav--probe');
     var compact = desktop.matches && (!fits() || drawnBadly());
+    nav.classList.remove('nav--probe');
     if (compact === nav.classList.contains('nav--compact')) return;
     nav.classList.toggle('nav--compact', compact);
     if (!compact) {
