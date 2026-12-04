@@ -1,7 +1,7 @@
 /* DJ names from Google Calendar, for Thursday, Friday and Saturday.
  *
  * Add an event on one of those nights, titled with the DJ's name (e.g.
- * "John Ferrari"). Elements marked data-dj-night="<Day>" then pick it up:
+ * "John Ferrari"; a leading "DJ:" or "DJ" is fine, it's dropped). Elements marked data-dj-night="<Day>" then pick it up:
  *   - Friday's "LIVE DJ SET" title is replaced with "DJ JOHN FERRARI".
  *   - Thursday and Saturday (data-dj-add) keep their night name and get a
  *     "DJ JOHN FERRARI" line under it.
@@ -20,7 +20,7 @@
   if (!CALENDAR_ID || !API_KEY || !window.fetch) return;
 
   var TZ = 'America/Denver';
-  var CACHE_KEY = 'tsj-dj-nights';
+  var CACHE_KEY = 'tsj-dj-nights-2'; // renamed so names saved before the DJ: fix aren't reused
   var CACHE_MS = 30 * 60 * 1000;
 
   // Boulder Y-M-D of the bar night an instant belongs to (before 4AM = night before).
@@ -84,7 +84,8 @@
         if (!ev.summary || !ev.start) return;
         var day = ev.start.date || barNight(new Date(ev.start.dateTime));
         if (day !== tonight) return;
-        var n = ev.summary.replace(/^\s*dj\s+/i, '').trim();
+        // the card adds its own "DJ", so drop any leading "DJ:" / "DJ" ("DJ: DJ John Ferrari" -> "John Ferrari")
+        var n = ev.summary.replace(/^(\s*dj\b\s*:?\s*)+/i, '').trim();
         if (n && list.indexOf(n) < 0) list.push(n);
       });
       var names = {};
