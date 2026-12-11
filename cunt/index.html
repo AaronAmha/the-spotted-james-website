@@ -460,6 +460,7 @@
   </div>
 </footer>
 
+<script src="lineup.js"></script>
 <script>
 /* =====================================================================
    EDIT HERE
@@ -469,14 +470,9 @@
 // While this is null the countdown stays hidden. Example: var LAUNCH = "2026-12-01T22:30";
 var LAUNCH = null;
 
-// LINEUP — to reveal a DJ, replace null with their name in quotes,
-// e.g.  { name: "DJ SOMEBODY", genre: "Dubstep" },
-var LINEUP = [
-  { name: null, genre: "Dubstep" },
-  { name: null, genre: "Techno" },
-  { name: null, genre: "Tech House" },
-  { name: null, genre: "Dub" }
-];
+// LINEUP now lives in lineup.js (this folder), so the public CU.NT page
+// (/bass-tuesday.html) shows the same names. Reveal DJs there.
+var LINEUP = window.CUNT_LINEUP || [];
 
 /* ===================================================================== */
 

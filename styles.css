@@ -3334,3 +3334,12 @@ body.has-action-bar .email-toast { bottom: calc(72px + env(safe-area-inset-botto
 }
 .event-card__pool:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+
+/* CU.NT link on the Tuesday event card: red, like the CU.NT page (bass-tuesday.html) */
+.event-card__cunt {
+  display: inline-block; margin: 2px 0 8px;
+  font-family: var(--display); font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #FF3B30; text-shadow: 0 0 6px rgba(225,6,0,0.55);
+}
+.event-card__cunt::after { content: " \2192"; }
+.event-card__cunt:hover { text-decoration: underline; text-underline-offset: 3px; }
