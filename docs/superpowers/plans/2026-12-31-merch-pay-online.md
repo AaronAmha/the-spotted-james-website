@@ -119,7 +119,7 @@ test('CATALOG matches merch.html', ...); // every [data-product]: id, data-name,
   - `connectShift4()` posts `{dateTime, credential:{authToken, clientGuid}}` to `https://api.shift4api.net/api/rest/v1/credentials/accesstoken`, with `dateTime` ending in a numeric offset, not `Z`; saves the access token and deletes the auth token; on failure keeps the auth token and throws a readable error
 - [ ] **Step 3: Run** `node --test tests/merch-orders.test.js`. Expected: FAIL.
 - [ ] **Step 4: Implement.** `create` makes the link, then writes the row, then replies. The pending-to-paid change and the email run under `LockService`. Unexpected errors are logged and answered with "Checkout isn't working right now. Please try again, or message us."
-- [ ] **Step 5: Run** `node --test tests/`. Expected: PASS.
+- [ ] **Step 5: Run** `node --test tests/*.test.js`. Expected: PASS.
 - [ ] **Step 6: Write `SETUP.md`** for a non-developer: what to ask Shift4 (from the spec), new Sheet, paste the code, fill the properties, run `connectShift4` then `installSweep`, deploy as a web app (Execute as: Me, Access: Anyone), where the address goes, how to change a price or sold-out size in both places, how to refund in Shift4.
 - [ ] **Step 7: Commit** `Merch checkout: create Shift4 links and confirm payment`
 
@@ -169,12 +169,12 @@ test('CATALOG matches merch.html', ...); // every [data-product]: id, data-name,
   - collected: "**Merch orders** (merch.html): when you order online, your name, your phone or email, and what you ordered."
   - payment: "Merch is pickup only. When you pay online, you enter your card on a page run by **Shift4**, our payment company. We never see or store your card number."
   - Google's line adds merch orders to what the private spreadsheet holds; retention: "Merch orders are kept for as long as we need them for tax records."
-- [ ] **Step 4: Run** `node --test tests/`. Expected: PASS. Look at screenshots of each state at 390px.
+- [ ] **Step 4: Run** `node --test tests/*.test.js`. Expected: PASS. Look at screenshots of each state at 390px.
 - [ ] **Step 5: Commit** `Merch pickup page and privacy copy`
 
 ### Task 5: Go live (needs the owner's credentials; not part of the build)
 
 - [ ] **Step 1:** Owner follows `server/merch/SETUP.md` and sends the `/exec` address. The address is not secret.
-- [ ] **Step 2:** Set `PAY_URL`, run `node --test tests/`, commit, and merge when the owner says so.
+- [ ] **Step 2:** Set `PAY_URL`, run `node --test tests/*.test.js`, commit, and merge when the owner says so.
 - [ ] **Step 3:** Owner buys one shirt for real. Expected: right total and tax on Shift4's page, the pickup page shows a number, one email arrives, the Sheet row is `paid`. Repeat once closing the tab after paying: the email still arrives within about 5 minutes.
 - [ ] **Step 4:** Owner refunds both in Shift4.
