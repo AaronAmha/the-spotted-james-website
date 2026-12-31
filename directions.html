@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <title>Directions to Spotted (The Spotted James) | 1911 11th St, Downtown Boulder</title>
-<meta name="description" content="Find Spotted (The Spotted James) at 1911 11th St, Suite 100 in downtown Boulder, CO, just off Pearl Street and walking distance from CU Boulder. Open Mon–Thu 6PM–2AM, Fri–Sun 4PM–2AM." />
+<meta name="description" content="Find Spotted (The Spotted James) at 1911 11th St, Suite 100 in downtown Boulder, CO, just off Pearl Street and walking distance from CU Boulder. Open Sun–Fri 6PM–2AM, Sat 4PM–2AM." />
 <meta name="keywords" content="Boulder bar directions, 1911 11th St Boulder, bars near Pearl Street" />
 <meta name="author" content="The Spotted James" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -85,7 +85,7 @@
 
     <div class="open-status" id="open-status" hidden><span class="open-status__dot" aria-hidden="true"></span><span id="open-status-text"></span></div>
 
-    <div class="directions-status"><span style="white-space:nowrap">Mon–Thu 6PM–2AM</span> · <span style="white-space:nowrap">Fri–Sun 4PM–2AM</span></div>
+    <div class="directions-status"><span style="white-space:nowrap">Sun–Fri 6PM–2AM</span> · <span style="white-space:nowrap">Sat 4PM–2AM</span></div>
 
     <div class="directions-buttons">
       <a class="btn btn--block" href="https://maps.google.com/?q=1911+11th+St+Boulder+CO" target="_blank" rel="noopener">Get Directions</a>
@@ -142,8 +142,8 @@
     <div class="footer__col">
       <h2 class="footer__heading">Hours</h2>
       <ul>
-        <li>Mon–Thu · 6PM–2AM</li>
-        <li>Fri–Sun · 4PM–2AM</li>
+        <li>Sun–Fri · 6PM–2AM</li>
+        <li>Sat · 4PM–2AM</li>
         <li>Happy Hour Fri &amp; Sat · <span style="white-space:nowrap">4–7PM</span></li>
       </ul>
     </div>
@@ -176,13 +176,13 @@
   </div>
 </footer>
 <script>
-  // Open-now status. Hours: Mon–Thu 6PM–2AM, Fri–Sun 4PM–2AM (Boulder time).
+  // Open-now status. Hours: Sun–Fri 6PM–2AM, Sat 4PM–2AM (Boulder time).
   // Holiday or special closures are not known here.
   (function(){
     var el = document.getElementById('open-status');
     if (!el) return;
     var txt = document.getElementById('open-status-text');
-    var OPENS = [16, 18, 18, 18, 18, 16, 16]; // opening hour, index 0 = Sunday
+    var OPENS = [18, 18, 18, 18, 18, 18, 16]; // opening hour, index 0 = Sunday
     function denverNow(){
       try {
         var o = {};

@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://thespottedjames.com/assets/real/ww-red-room.jpg" />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BarOrPub","@id":"https://thespottedjames.com/#bar","name":"The Spotted James","alternateName":["Spotted","Spotted Boulder","Spotted James","Spotted James Boulder"],"description":"The Spotted James, known around Boulder as Spotted, is a late-night bar and pool hall in downtown Boulder, Colorado, with pool tables, a dance floor, DJs on Friday and Saturday nights, a full bar, and drink specials through the week, including Thirsty Thursday college night. Just off Pearl Street and walking distance from CU Boulder and downtown hotels. 21+.","email":"thespottedjames@gmail.com","hasMap":"https://maps.google.com/?q=1911+11th+St+Boulder+CO","areaServed":["Boulder","University of Colorado Boulder","Pearl Street"],"image":"https://thespottedjames.com/assets/real/ww-red-room.jpg","logo":"https://thespottedjames.com/assets/horse-logo.jpg","url":"https://thespottedjames.com","priceRange":"$$","servesCuisine":["American","Bar Food","Cocktails"],"address":{"@type":"PostalAddress","streetAddress":"1911 11th St, Suite 100","addressLocality":"Boulder","addressRegion":"CO","postalCode":"80302","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":40.0167,"longitude":-105.2786},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"18:00","closes":"02:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday"],"opens":"16:00","closes":"02:00"}],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Pool Tables","value":true},{"@type":"LocationFeatureSpecification","name":"Dance Floor","value":true},{"@type":"LocationFeatureSpecification","name":"Live DJs","value":true},{"@type":"LocationFeatureSpecification","name":"VIP Areas","value":true},{"@type":"LocationFeatureSpecification","name":"Private Events","value":true},{"@type":"LocationFeatureSpecification","name":"Wheelchair Accessible","value":true}],"publicAccess":true,"smokingAllowed":false,"sameAs":["https://www.instagram.com/thespottedjames","https://www.facebook.com/thespottedjames","https://www.tiktok.com/@thespottedjames"]}
+{"@context":"https://schema.org","@type":"BarOrPub","@id":"https://thespottedjames.com/#bar","name":"The Spotted James","alternateName":["Spotted","Spotted Boulder","Spotted James","Spotted James Boulder"],"description":"The Spotted James, known around Boulder as Spotted, is a late-night bar and pool hall in downtown Boulder, Colorado, with pool tables, a dance floor, DJs on Friday and Saturday nights, a full bar, and drink specials through the week, including Thirsty Thursday college night. Just off Pearl Street and walking distance from CU Boulder and downtown hotels. 21+.","email":"thespottedjames@gmail.com","hasMap":"https://maps.google.com/?q=1911+11th+St+Boulder+CO","areaServed":["Boulder","University of Colorado Boulder","Pearl Street"],"image":"https://thespottedjames.com/assets/real/ww-red-room.jpg","logo":"https://thespottedjames.com/assets/horse-logo.jpg","url":"https://thespottedjames.com","priceRange":"$$","servesCuisine":["American","Bar Food","Cocktails"],"address":{"@type":"PostalAddress","streetAddress":"1911 11th St, Suite 100","addressLocality":"Boulder","addressRegion":"CO","postalCode":"80302","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":40.0167,"longitude":-105.2786},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"18:00","closes":"02:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"16:00","closes":"02:00"}],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Pool Tables","value":true},{"@type":"LocationFeatureSpecification","name":"Dance Floor","value":true},{"@type":"LocationFeatureSpecification","name":"Live DJs","value":true},{"@type":"LocationFeatureSpecification","name":"VIP Areas","value":true},{"@type":"LocationFeatureSpecification","name":"Private Events","value":true},{"@type":"LocationFeatureSpecification","name":"Wheelchair Accessible","value":true}],"publicAccess":true,"smokingAllowed":false,"sameAs":["https://www.instagram.com/thespottedjames","https://www.facebook.com/thespottedjames","https://www.tiktok.com/@thespottedjames"]}
 </script>
 
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -270,8 +270,8 @@
     <div class="footer__col">
       <h2 class="footer__heading">Hours</h2>
       <ul>
-        <li>Mon–Thu · 6PM–2AM</li>
-        <li>Fri–Sun · 4PM–2AM</li>
+        <li>Sun–Fri · 6PM–2AM</li>
+        <li>Sat · 4PM–2AM</li>
         <li>Happy Hour Fri &amp; Sat · <span style="white-space:nowrap">4–7PM</span></li>
       </ul>
     </div>
@@ -352,13 +352,13 @@
   })();
 </script>
 <script>
-  // Open-now status. Hours: Mon–Thu 6PM–2AM, Fri–Sun 4PM–2AM (Boulder time).
+  // Open-now status. Hours: Sun–Fri 6PM–2AM, Sat 4PM–2AM (Boulder time).
   // Holiday or special closures are not known here.
   (function(){
     var el = document.getElementById('open-status');
     if (!el) return;
     var txt = document.getElementById('open-status-text');
-    var OPENS = [16, 18, 18, 18, 18, 16, 16]; // opening hour, index 0 = Sunday
+    var OPENS = [18, 18, 18, 18, 18, 18, 16]; // opening hour, index 0 = Sunday
     function denverNow(){
       try {
         var o = {};
