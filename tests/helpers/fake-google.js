@@ -3,7 +3,10 @@
 const { loadGs } = require('./load-gs');
 
 class FakeSheet {
-  constructor() { this.rows = []; }
+  constructor() { this.rows = []; this.cache = new Map(); }
+
+  // Apps Script may hand back an earlier read of the same cells until flush().
+  flush() { this.cache.clear(); }
 
   // Sheets reads typed-in text: a leading ' means "this is text" and is not
   // part of the value, and a leading = or + starts a formula.
@@ -14,11 +17,17 @@ class FakeSheet {
   }
 
   getLastRow() { return this.rows.length; }
-  appendRow(row) { this.rows.push(row.map(FakeSheet.read)); }
+  appendRow(row) { this.cache.clear(); this.rows.push(row.map(FakeSheet.read)); }
   getRange(row, col, height = 1, width = 1) {
     return {
-      getValues: () => this.rows.slice(row - 1, row - 1 + height).map((r) => r.slice(col - 1, col - 1 + width)),
-      setValue: (v) => { this.rows[row - 1][col - 1] = FakeSheet.read(v); }
+      getValues: () => {
+        const key = [row, col, height, width].join();
+        if (!this.cache.has(key)) {
+          this.cache.set(key, this.rows.slice(row - 1, row - 1 + height).map((r) => r.slice(col - 1, col - 1 + width)));
+        }
+        return this.cache.get(key).map((r) => r.slice());
+      },
+      setValue: (v) => { this.cache.clear(); this.rows[row - 1][col - 1] = FakeSheet.read(v); }
     };
   }
   setFrozenRows() {}
@@ -47,6 +56,7 @@ function setup(props = {}) {
     outbox: [],
     mailBroken: false,
     locked: false,
+    whileWaitingForLock: null, // what another run does before we get the lock
     logs: [],
     triggers: [],
     math: Object.assign(Object.create(Math), { random: Math.random }),
@@ -62,7 +72,7 @@ function setup(props = {}) {
   world.gs = loadGs({
     console: { log, error: log, warn: log },
     Math: world.math,
-    SpreadsheetApp: { getActiveSpreadsheet: () => book, flush() {} },
+    SpreadsheetApp: { getActiveSpreadsheet: () => book, flush: () => Object.values(world.sheets).forEach((s) => s.flush()) },
     PropertiesService: {
       getScriptProperties: () => ({
         getProperty: (k) => (k in world.props ? world.props[k] : null),
@@ -72,7 +82,7 @@ function setup(props = {}) {
     },
     LockService: {
       getScriptLock: () => ({
-        waitLock() { if (world.locked) throw new Error('already locked'); world.locked = true; },
+        waitLock() { if (world.locked) throw new Error('already locked'); world.whileWaitingForLock?.(); world.locked = true; },
         releaseLock() { world.locked = false; }
       })
     },
@@ -132,6 +142,7 @@ function setup(props = {}) {
   });
 
   world.post = (parameter) => {
+    Object.values(world.sheets).forEach((s) => s.flush()); // a new run starts with fresh reads
     const out = world.gs.doPost({ parameter });
     return { ...JSON.parse(out.text), raw: out.text };
   };
@@ -147,7 +158,8 @@ const linkMade = (id = 'link_1', url = `https://pay.shift4.com/${id}`) =>
 const linkState = (status, count = 0, id = 'link_1') =>
   ok({ paymentLink: { id, status, url: `https://pay.shift4.com/${id}`, restrictions: { payments: { limit: 1, count } } } });
 
-const session = (linkId = 'link_1') =>
-  ok({ paymentLink: { id: linkId }, checkoutSession: { id: 'chse_1', status: 'completed' } });
+// Session statuses: active, paid, expired, failed. (Links use different words.)
+const session = (linkId = 'link_1', status = 'paid') =>
+  ok({ paymentLink: { id: linkId }, checkoutSession: { id: 'chse_1', status } });
 
 module.exports = { setup, linkMade, linkState, session };

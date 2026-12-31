@@ -146,6 +146,20 @@ test('Back from Shift4: the bag is there and the button works', async () => {
   assert.ok(await button(frozen).isEnabled());
 });
 
+test('Back after paying: the paid shirts are gone, so they are not bought twice', async () => {
+  const page = await openBag({ on: true, pay: 'stay', helper: paid });
+  await fill(page);
+  await button(page).click();
+  await page.waitForTimeout(200);
+  // The pickup page empties the saved bag, then the phone restores this page as it was left.
+  await page.evaluate(() => {
+    localStorage.removeItem('tsj-merch-cart-v2');
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  });
+  assert.match(await page.innerText('#cart-body'), /Your bag is empty/);
+  assert.equal(await page.locator('#pay-form').isVisible(), false);
+});
+
 test('an empty bag has nothing to pay', async () => {
   const page = await openBag({ on: true, width: 1280, bag: [] });
   assert.equal(await page.locator('#pay-form').isVisible(), false);

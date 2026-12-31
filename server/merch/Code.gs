@@ -34,6 +34,10 @@ var INTERFACE_VERSION = '1.0';
 /* A link stops working after this long. */
 var LINK_MINUTES = 60;
 
+/* Keep checking an unpaid order for this long before closing it. Longer than
+   the link lasts, because a card can still be going through as it expires. */
+var CLOSE_AFTER_MINUTES = 120;
+
 /* Stop making links when this many are open, so a bot can't flood Shift4. */
 var MAX_OPEN_ORDERS = 50;
 
@@ -77,9 +81,8 @@ function createOrder_(data) {
 
   var sheet = sheet_();
   var orders = readOrders_(sheet);
-  var hourAgo = Date.now() - LINK_MINUTES * 60 * 1000;
   var open = orders.filter(function (o) {
-    return o.Status === 'pending' && new Date(o.Created).getTime() > hourAgo;
+    return o.Status === 'pending' && minutesOld_(o) < LINK_MINUTES;
   });
   if (open.length >= MAX_OPEN_ORDERS) {
     throw guestError_('Checkout is very busy right now. Please try again in a little while.');
@@ -107,11 +110,18 @@ function orderStatus_(data) {
   var settings = settings_();
   var found = shift4_('get', '/checkoutsessions/retrieve', settings, { CheckoutSessionId: sessionId });
   var linkId = found.paymentLink && found.paymentLink.id;
-  if (!linkId || !findOrder_(sheet_(), linkId)) throw guestError_(notFound);
+  var order = linkId && findOrder_(sheet_(), linkId);
+  if (!order) throw guestError_(notFound);
 
-  var order = settleOrder_(linkId, settings);
+  // A guest is asking, so look again even if we had closed this order.
+  var status = order.Status;
+  if (status === 'pending' || status === 'closed') status = linkStatus_(linkId, settings);
+  order = settleOrder_(linkId, status, settings);
+
   if (order.Status !== 'paid') {
-    return { result: 'success', status: order.Status === 'pending' ? 'pending' : 'closed' };
+    // Never say "closed" to someone Shift4 says has paid: they might pay twice.
+    var paidSession = found.checkoutSession && found.checkoutSession.status === 'paid';
+    return { result: 'success', status: status === 'pending' || (status === 'closed' && paidSession) ? 'pending' : 'closed' };
   }
   return {
     result: 'success',
@@ -122,39 +132,51 @@ function orderStatus_(data) {
   };
 }
 
-/** Runs on a timer, for guests who pay and never come back to the site. */
+/**
+ * Runs on a timer, for guests who pay and never come back to the site.
+ * Works through every order, then fails if any had a problem: a failed timer
+ * run is what makes Google email the owner.
+ */
 function sweepOrders() {
-  var due = readOrders_(sheet_()).filter(needsSettling_);
+  var due = readOrders_(sheet_()).filter(function (o) {
+    return o.Status === 'pending' || (o.Status === 'paid' && !o['Bar emailed']);
+  });
   if (!due.length) return;
+
   var settings = settings_();
+  var problems = [];
   due.forEach(function (order) {
     try {
-      settleOrder_(order['Link ID'], settings);
+      var status = order.Status === 'pending' ? linkStatus_(order['Link ID'], settings) : order.Status;
+      order = settleOrder_(order['Link ID'], status, settings);
+      if (order.Status === 'paid' && !order['Bar emailed']) problems.push(order['Pickup #'] + ' is paid but the email failed');
     } catch (err) {
-      console.error('Merch checkout: could not check order ' + order['Pickup #'] + ': ' + err);
+      problems.push(order['Pickup #'] + ' could not be checked: ' + err.message);
     }
   });
+  if (problems.length) throw new Error('Merch orders need a look. ' + problems.join('; '));
 }
 
 /**
- * Brings one order up to date with Shift4 and tells the bar once it is paid.
- * Shift4's word on our own saved link is the only thing that makes it paid.
+ * Records what Shift4 said about one order, and emails the bar once it is paid.
+ *   status: what linkStatus_ just answered. Nothing else can make an order paid.
  */
-function settleOrder_(linkId, settings) {
+function settleOrder_(linkId, status, settings) {
   var sheet = sheet_();
-  var order = findOrder_(sheet, linkId);
-  if (!needsSettling_(order)) return order;
-  var status = order.Status === 'pending' ? linkStatus_(linkId, settings) : order.Status;
 
   // The guest's page and the timer can both get here at once. Re-read inside
   // the lock so only one of them marks the order and sends the email.
   var lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
-    order = findOrder_(sheet, linkId);
-    if (order.Status === 'pending' && status !== 'pending') {
-      setCell_(sheet, order, 'Status', status);
-      if (status === 'paid') setCell_(sheet, order, 'Paid at', new Date());
+    SpreadsheetApp.flush();   // otherwise the read below may be from before we waited
+    var order = findOrder_(sheet, linkId);
+    var unpaid = order.Status === 'pending' || order.Status === 'closed';
+    if (unpaid && status === 'paid') {
+      setCell_(sheet, order, 'Status', 'paid');
+      setCell_(sheet, order, 'Paid at', new Date());
+    } else if (order.Status === 'pending' && status === 'closed' && minutesOld_(order) > CLOSE_AFTER_MINUTES) {
+      setCell_(sheet, order, 'Status', 'closed');
     }
     if (order.Status === 'paid' && !order['Bar emailed']) {
       try {
@@ -172,8 +194,8 @@ function settleOrder_(linkId, settings) {
   return order;
 }
 
-function needsSettling_(order) {
-  return order.Status === 'pending' || (order.Status === 'paid' && !order['Bar emailed']);
+function minutesOld_(order) {
+  return (Date.now() - new Date(order.Created).getTime()) / 60000;
 }
 
 function emailBar_(order, settings) {
@@ -192,7 +214,8 @@ function emailBar_(order, settings) {
       '',
       'Total paid: ' + dollars_(order.Total),
       '',
-      'Check the pickup number when they collect. Refunds are done in Shift4.'
+      'Check the pickup number when they collect. No number? Match the name and the phone or email.',
+      'Refunds are done in Shift4.'
     ].join('\n')
   });
 }
@@ -214,9 +237,9 @@ function newPickupNumber_(orders) {
 
 function readContact_(data) {
   var c = {
-    name: trim_(data.name).slice(0, 100),
-    phone: trim_(data.phone).slice(0, 40),
-    email: trim_(data.email).slice(0, 200)
+    name: oneLine_(data.name).slice(0, 100),
+    phone: oneLine_(data.phone).slice(0, 40),
+    email: oneLine_(data.email).slice(0, 200)
   };
   if (!c.name) throw guestError_('Please add your name.');
   if (!c.phone && !c.email) throw guestError_('Please add a phone number or an email.');
@@ -451,6 +474,11 @@ function dollars_(n) {
 
 function trim_(v) {
   return v === null || v === undefined ? '' : String(v).trim();
+}
+
+/** Line breaks become spaces, so a guest can't add lines to the bar's email. */
+function oneLine_(v) {
+  return trim_(v).replace(/\s+/g, ' ');
 }
 
 function json_(obj) {

@@ -209,25 +209,94 @@ test('the bar is emailed once, however often we check', () => {
   assert.equal(w.outbox.length, 1);
 });
 
+test('the timer and the guest at the same moment: still one email', () => {
+  const w = placed();
+  w.whileWaitingForLock = () => {   // the other run gets there first
+    const row = w.sheets.Orders.rows[1];
+    row[2] = 'paid'; row[11] = new Date(); row[12] = new Date();
+  };
+  w.replies.push(session(), linkState('completed', 1));
+  assert.equal(ask(w).status, 'paid');
+  assert.equal(w.outbox.length, 0);
+});
+
+test('a guest cannot add lines to the email the bar gets', () => {
+  const w = placed({ name: 'Pat\n\nBig Dill Tee (XL) x 20\r\nTotal paid: $700.00', phone: '303 555\n0100' });
+  w.replies.push(session(), linkState('completed', 1));
+  ask(w);
+  const lines = w.outbox[0].body.split(/[\r\n\u2028\u2029]+/);
+  assert.equal(lines.filter((l) => /^Big Dill/.test(l)).length, 1);
+  assert.equal(lines.filter((l) => /^Total paid/.test(l)).length, 1);
+  assert.equal(w.orders[0].Phone, '303 555 0100');
+});
+
+test('the email helps staff when a guest has no pickup number', () => {
+  const w = placed();
+  w.replies.push(linkState('completed', 1));
+  w.gs.sweepOrders();   // paid, then closed the page: they never saw the number
+  assert.match(w.outbox[0].body, /No number\? Match the name and the phone or email\./);
+});
+
 test('not paid yet: pending, with no pickup number', () => {
   const w = placed();
-  w.replies.push(session(), linkState('active', 0));
+  w.replies.push(session('link_1', 'active'), linkState('active', 0));
   const { raw, ...reply } = ask(w);
   assert.deepEqual(reply, { result: 'success', status: 'pending' });
   assert.equal(w.orders[0].Status, 'pending');
   assert.equal(w.outbox.length, 0);
 });
 
+const age = (w, hours) => { w.sheets.Orders.rows[1][0] = new Date(Date.now() - hours * 60 * 60 * 1000); w.sheets.Orders.flush(); };
+
 for (const status of ['expired', 'failed', 'deactivated']) {
-  test(`a link that is ${status} closes the order`, () => {
+  test(`a link that is ${status}: the guest hears it closed, and we keep checking for 2 hours`, () => {
     const w = placed();
-    w.replies.push(session(), linkState(status, 0));
+    w.replies.push(session('link_1', 'expired'), linkState(status, 0));
     const { raw, ...reply } = ask(w);
     assert.deepEqual(reply, { result: 'success', status: 'closed' });
+    assert.equal(w.orders[0].Status, 'pending');
+
+    age(w, 1.9);
+    w.replies.push(linkState(status, 0));
+    w.gs.sweepOrders();
+    assert.equal(w.orders[0].Status, 'pending');
+
+    age(w, 2.1);
+    w.replies.push(linkState(status, 0));
+    w.gs.sweepOrders();
     assert.equal(w.orders[0].Status, 'closed');
+    w.gs.sweepOrders();
     assert.equal(w.outbox.length, 0);
   });
 }
+
+test('paid as the link expired: the next sweep still finds it', () => {
+  const w = placed();
+  w.replies.push(linkState('expired', 0));
+  w.gs.sweepOrders();
+  w.replies.push(linkState('completed', 1));
+  w.gs.sweepOrders();
+  assert.equal(w.orders[0].Status, 'paid');
+  assert.equal(w.outbox.length, 1);
+});
+
+test('a guest coming back to a closed order: we ask Shift4 again, and paid wins', () => {
+  const w = placed();
+  age(w, 3);
+  w.replies.push(linkState('expired', 0));
+  w.gs.sweepOrders();
+  assert.equal(w.orders[0].Status, 'closed');
+  w.replies.push(session(), linkState('completed', 1));
+  assert.equal(ask(w).status, 'paid');
+  assert.equal(w.orders[0].Status, 'paid');
+  assert.equal(w.outbox.length, 1);
+});
+
+test('the session says paid but the link does not yet: never tell the guest it closed', () => {
+  const w = placed();
+  w.replies.push(session('link_1', 'paid'), linkState('expired', 0));
+  assert.equal(ask(w).status, 'pending');
+});
 
 test('a status staff typed in the Sheet reads as closed to the guest', () => {
   const w = placed();
@@ -262,6 +331,9 @@ test('the bar email fails: still paid, and the next sweep sends it', () => {
   assert.equal(w.orders[0]['Bar emailed'], '');
   assert.equal(w.locked, false);
 
+  // The failed run is what makes Google email the owner.
+  assert.throws(() => w.gs.sweepOrders(), new RegExp(w.orders[0]['Pickup #'] + '.*email'));
+
   w.mailBroken = false;
   w.gs.sweepOrders();
   assert.equal(w.outbox.length, 1);
@@ -281,7 +353,7 @@ test('sweep carries on past an order that fails', () => {
   w.replies.push(linkMade('link_2'));
   w.post(guest);
   w.replies.push(new Error('timeout'), linkState('completed', 1, 'link_2'));
-  w.gs.sweepOrders();
+  assert.throws(() => w.gs.sweepOrders(), new RegExp(w.orders[0]['Pickup #'] + '.*timeout'), 'then reports it');
   assert.deepEqual(w.orders.map((o) => o.Status), ['pending', 'paid']);
 });
 

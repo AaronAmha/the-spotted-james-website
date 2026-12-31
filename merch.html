@@ -1552,8 +1552,12 @@
     });
   });
 
-  /* Coming back from Shift4, phones restore the page as it was left. */
-  window.addEventListener('pageshow', function(){ setPaying(false); });
+  /* Coming back from Shift4, phones restore the page as it was left. Read the
+     bag again: once an order is paid, the pickup page has emptied it. */
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted) { cart = load(); render(); }
+    setPaying(false);
+  });
 
   render();
 })();

@@ -12,15 +12,19 @@ Ask your Shift4 rep:
 
 > I want to create payment links through your REST API for my own merchant
 > account. How do I get a Client GUID, and is certification needed? Which
-> InterfaceName and CompanyName should I send? Is there a test account?
+> InterfaceName and CompanyName should I send?
 
 You need three things from them: the **Client GUID**, the **InterfaceName** and
 the **CompanyName**.
 
+There is no practice mode in this code. It talks to the live Shift4 system, so
+step 6 uses a real card and then a refund.
+
 ## 2. Make the Sheet and add the code
 
 1. Make a new Google Sheet, for example "Merch Orders". Use a new one, not the
-   giveaway Sheet.
+   giveaway Sheet. Share it only with people who should see guests' names and
+   phone numbers.
 2. In it, open **Extensions > Apps Script**.
 3. Delete what is there, paste in all of `Code.gs`, and save.
 
@@ -43,9 +47,12 @@ Properties**, and add:
 1. At the top of the editor, choose `connectShift4` and press **Run**. Google
    asks for permission the first time: choose your account, then **Advanced**,
    then continue. The log should say "Connected to Shift4." The Auth Token is
-   deleted for you.
+   deleted for you. **If it fails**, fix what the message says, get a new Auth
+   Token (a failed try can use up the old one), and run it again.
 2. Choose `installSweep` and press **Run**. This checks for payments every 5
    minutes, for guests who pay and close the page.
+3. Open **Triggers** (the clock, on the left), press the pencil next to
+   `sweepOrders`, and set failure notifications to **Notify me immediately**.
 
 ## 5. Put it online
 
@@ -63,15 +70,34 @@ Properties**, and add:
    within about 5 minutes.
 3. Refund both in Shift4.
 
+## If Google emails you that `sweepOrders` failed
+
+Open the message and read the line that starts "Merch orders need a look."
+
+- **One order, one time:** usually a brief connection problem. It tries again 5
+  minutes later. If no second email comes, nothing is wrong.
+- **"the email failed":** the order is paid, but the bar was not emailed. The
+  details are in the Sheet.
+- **"could not be checked" over and over, or "Shift4 answered 401":** Shift4 may
+  have turned off your access. Get a new Auth Token, add it as
+  `SHIFT4_AUTH_TOKEN`, and run `connectShift4` again. Until then, look up
+  payments in Shift4 by the pickup number.
+
 ## Day to day
 
-- **A size sells out:** remove it from `CATALOG` in Apps Script, and add
-  `disabled` to that size in `merch.html`. A new price also changes in both.
+- **A size sells out:** remove it from `CATALOG` in Apps Script. That stops
+  sales right away. Then have the website updated to match: `disabled` on that
+  size in `merch.html`, and the same `CATALOG` change in `server/merch/Code.gs`.
+- **A price changes:** same places. Also raise the bag's name from
+  `tsj-merch-cart-v2` to `v3` in `merch.html` and `merch-pickup.html`, so old
+  saved bags don't show the old price.
 - **After any change in Apps Script:** Deploy > Manage deployments > pencil >
   Version: **New version** > Deploy. This keeps the same address.
-- **Refunds:** do them in Shift4. The Sheet does not update by itself, so note
-  it there.
-- **Picked up:** the last column is yours to fill in when a guest collects.
+- **Refunds:** do them in Shift4. The Sheet does not update by itself.
+- **The Sheet:** don't add, move or remove columns, and leave the Status column
+  alone, because the script relies on them. Type in "Picked up" when a guest
+  collects, and keep any notes to the right of it. Don't fill a whole column
+  with checkboxes, or new orders land below them.
 - **Sales tax:** Shift4 shows merch tax as an ordinary line, not as tax. Use
   the Tax column in the Sheet for your bookkeeping.
 - **Turn it off:** set `PAY_URL` back to empty. The old button returns.
