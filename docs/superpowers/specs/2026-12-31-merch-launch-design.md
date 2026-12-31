@@ -34,7 +34,7 @@ and the menu.
 ## Design
 **`merch.html`**
 1. Short heading: "WEAR THE BAR", $35 each, reserve online, pay at pickup.
-2. The four shirts, back print first, with a Back / Front switch. Four across on
+2. The four shirts, back print first, with a button to see the front. Four across on
    wide screens, two on tablets, one on phones. Size buttons and "Add to bag" on
    each.
 3. How it works: reserve, we email you when it's ready, pay at the bar. Next to

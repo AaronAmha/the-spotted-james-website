@@ -19,10 +19,10 @@
 - Header with nine menu items at 881 to 1600px on every page.
 
 ### Task 1: Pictures and `merch.html`
-- [ ] `assets/merch/<slug>-{back,front}{,-480}.{webp,jpg}` for `big-dill`, `nice-rack`, `been-spotted`, `great-taste`; `assets/merch/share.jpg` 1200x630
-- [ ] Check `merch-check.cjs`: four products, back shown first, toggle, size required, order payload, success, failure, double tap, stale bag, no sideways scroll at 320/390/768/1280, no stray toast
-- [ ] Build, run, look at screenshots, commit
+- [x] `assets/merch/<slug>-{back,front}{,-480}.{webp,jpg}` for `big-dill`, `nice-rack`, `been-spotted`, `great-taste`; `assets/merch/share.jpg` 1200x630
+- [x] Check `merch-check.cjs`: four products, back shown first, toggle, size required, order payload, success, failure, double tap, stale bag, no sideways scroll at 320/390/768/1280, no stray toast
+- [x] Build, run, look at screenshots, commit
 
 ### Task 2: Menu, home band, privacy, search
-- [ ] Check `site-check.cjs`: one Merch menu link per page, header scan at 881 to 1600px, home band, JSON-LD parses, no noindex
-- [ ] Build, run, look at screenshots, commit
+- [x] Check `site-check.cjs`: one Merch menu link per page, header scan at 881 to 1600px, home band, JSON-LD parses, no noindex
+- [x] Build, run, look at screenshots, commit
