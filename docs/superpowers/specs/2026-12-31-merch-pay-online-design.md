@@ -44,10 +44,10 @@ shirts, sizes or total.
 - Holds the price list, allowed sizes, tax rate and Shift4 token. The token
   lives in Script Properties, never in code.
 - Rejects unknown products, sold-out sizes and bad quantities.
-- Works out the total, saves the order as "pending", and asks Shift4 for a
-  one-payment link with an expiry.
-- Marks an order "paid" only after asking Shift4 directly. A return address
-  saying `status=success` or an incoming webhook is only a prompt to go check.
+- Works out the total, asks Shift4 for a one-payment link that expires in an
+  hour, saves the order as "pending", and only then sends the guest to pay.
+- Marks an order "paid" only after asking Shift4 about the link it saved. The
+  return address saying `status=success` is only a prompt to go check.
 - Rechecks pending orders on a timer, for guests who pay and close the tab.
 - On the first move to "paid", emails the bar once. Repeats do nothing.
 
@@ -66,16 +66,35 @@ shirts, sizes or total.
   be merged before the credentials arrive.
 - Order emails go to the bar's public address, as a setting.
 
+- No webhook. A one-payment link becomes `completed` when it is paid, so
+  checking the saved link on return and every 5 minutes is enough.
+
 ## Needed from the owner
-- Client GUID (from Shift4) and Auth Token (from the Lighthouse Transaction
-  Manager admin), entered straight into the helper, not sent in chat.
-- The sales tax rate, or word that $35 already includes tax. The helper refuses
+- **Client GUID, from Shift4.** This is the long pole. Their docs say it comes
+  from a Shift4 "API Analyst" and identifies a "certified" interface, so ask
+  the Shift4 rep: "I want to create payment links through your REST API for my
+  own merchant account. How do I get a Client GUID, and is certification
+  needed?" Also ask which InterfaceName and CompanyName to send.
+- **Auth Token**, from the Lighthouse Transaction Manager Account
+  Administrator. In production it works once and expires within days, so get it
+  last. Both go straight into the helper, not into chat.
+- **Sales tax rate**, or word that $35 already includes tax. The helper refuses
   to create links until this is set. We do not guess it.
 
-## To confirm before building
-- Exact Shift4 field names: line items and quantity, tax, payment limit,
-  expiry, return address, and how payment status is read back. So far these
-  come from search summaries, not the docs themselves.
+## Confirmed in Shift4's docs (docs.shift4.com, read 2026-12-31)
+- `POST https://api.shift4.com/api/rest/v1/paymentlinks/create` takes
+  `paymentLink.lineItems[].product` (`name`, `currencyCode`, `amount.total` in
+  dollars), `returnUrl`, `vendorReference`, `restrictions.payments.limit` and
+  `restrictions.dates.expiresAt`. The link is at `result[0].paymentLink.url`.
+- There is no quantity or tax field. Quantity goes in the item name with the
+  line total, and tax is its own line. So Shift4 will not report merch tax as
+  tax. The order Sheet records it separately for the bookkeeper.
+- `GET /paymentlinks/retrieve` with a `PaymentLinkId` header returns the
+  status and `restrictions.payments.count`.
+- The return address gets `checkout_session_id`. `GET /checkoutsessions/retrieve`
+  turns that into the link id.
+
+## To confirm first when building
 - That the merch page can read the helper's reply. The giveaway page's notes
   say a browser can't read Apps Script replies, and it sends without reading.
-  Test this first. If it fails, use a different small host for the helper.
+  If that holds, use a different small host for the helper.
