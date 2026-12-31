@@ -61,7 +61,10 @@ Properties**, and add:
 2. Execute as: **Me**. Who has access: **Anyone**.
 3. Copy the address ending in `/exec`. Open it. You should see `"status":"ok"`.
 4. That address goes in `PAY_URL`, at the top of `assets/merch-pay.js`. It is
-   not a secret. This is what turns the button on.
+   not a secret. This is what turns paying online on.
+5. In the same change, have the wording that says "pay at the bar" updated in the
+   places the switch can't reach: the merch section of `index.html`, the three
+   description lines at the top of `merch.html`, and the Merch line in `llms.txt`.
 
 ## 6. Try it for real
 
@@ -89,9 +92,7 @@ Open the message and read the line that starts "Merch orders need a look."
 - **A size sells out:** remove it from `CATALOG` in Apps Script. That stops
   sales right away. Then have the website updated to match: `disabled` on that
   size in `merch.html`, and the same `CATALOG` change in `server/merch/Code.gs`.
-- **A price changes:** same places. Also raise the bag's name from
-  `tsj-merch-cart-v2` to `v3` in `merch.html` and `merch-pickup.html`, so old
-  saved bags don't show the old price.
+- **A price changes:** same places. Saved bags pick up the new price on their own.
 - **After any change in Apps Script:** Deploy > Manage deployments > pencil >
   Version: **New version** > Deploy. This keeps the same address.
 - **Refunds:** do them in Shift4. The Sheet does not update by itself.
@@ -103,5 +104,6 @@ Open the message and read the line that starts "Merch orders need a look."
   Tax column in the Sheet says 0. Your bookkeeper works out the tax portion from
   the Total column. Neither Shift4 nor the Sheet does that for you.
 - **If you ever add tax on top instead:** set `TAX` to the rate as a decimal (5%
-  would be `0.05`), and change "Sales tax is included." in `merch.html`.
-- **Turn it off:** set `PAY_URL` back to empty. The old button returns.
+  would be `0.05`), and change "Total, sales tax included" in `merch.html`.
+- **Turn it off:** set `PAY_URL` back to empty. The form goes back to
+  reserving, with payment at the bar.

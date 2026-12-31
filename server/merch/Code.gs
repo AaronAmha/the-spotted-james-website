@@ -14,14 +14,14 @@
 /* What we sell. Keep it the same as merch.html: a price or a sold-out size has
    to change in both places. (tests/merch-pricing.test.js checks they match.) */
 var CATALOG = {
-  'big-dill-tee':     { name: 'Big Dill Tee',        cents: 3500, sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] },
-  'pool-hall-tee':    { name: 'Nice Rack Tee',       cents: 3500, sizes: ['S', 'M', 'L', 'XL', '2XL'] },
-  'been-spotted-tee': { name: "You've Been Spotted", cents: 3500, sizes: ['S', 'M', 'L', 'XL', '2XL'] },
-  'great-taste-tee':  { name: 'Great Taste Tee',     cents: 3500, sizes: ['S', 'M', 'L', 'XL'] }
+  'big-dill-tee':     { name: 'Big Dill Tee',            cents: 3500, sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] },
+  'pool-hall-tee':    { name: 'Nice Rack Tee',           cents: 3500, sizes: ['S', 'M', 'L', 'XL', '2XL'] },
+  'been-spotted-tee': { name: "You've Been Spotted Tee", cents: 3500, sizes: ['S', 'M', 'L', 'XL', '2XL'] },
+  'great-taste-tee':  { name: 'Great Taste Tee',         cents: 3500, sizes: ['S', 'M', 'L', 'XL'] }
 };
 
-/* The bag on merch.html stops at 99 of one shirt and size. */
-var MAX_QTY = 99;
+/* The bag on merch.html stops at 10 of one shirt and size. */
+var MAX_QTY = 10;
 
 /* Shift4 sends the guest here after paying. */
 var RETURN_URL = 'https://thespottedjames.com/merch-pickup.html';
@@ -204,6 +204,7 @@ function emailBar_(order, settings) {
     subject: 'Merch order ' + order['Pickup #'] + ' paid, ' + dollars_(order.Total),
     body: [
       'Paid online. Please set this aside behind the bar.',
+      'Email the guest when it is set aside. The website tells them we will.',
       '',
       'Pickup number: ' + order['Pickup #'],
       'Name: ' + order.Name,

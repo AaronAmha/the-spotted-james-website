@@ -15,14 +15,14 @@ test('from picking a shirt to the pickup number', async () => {
     };
 
     const shop = await site.open('merch.html', { on: true, helper });
-    await shop.locator('.mx-buy .mx-size', { hasText: /^XL$/ }).click();
-    await shop.locator('.mx-buy [data-step="1"]').click();
-    await shop.locator('.mx-buy [data-add]').click();
-    await shop.locator('#sticky-open').evaluate((b) => b.click());
-    await shop.getByLabel('Name').fill("Pat O'Guest");
-    await shop.getByLabel('Phone').fill('+1 303 555 0100');
+    await shop.locator('#big-dill').getByRole('radio', { name: 'XL', exact: true }).check();
+    await shop.locator('#big-dill [data-add]').click();   // opens the bag
+    await shop.getByRole('button', { name: 'One more Big Dill Tee, size XL' }).click();
+    await shop.locator('#o-name').fill("Pat O'Guest");
+    await shop.locator('#o-email').fill('pat@example.com');
+    await shop.locator('#o-phone').fill('+1 303 555 0100');
     world.replies.push(linkMade());
-    await shop.getByRole('button', { name: 'Pay & Reserve' }).click();
+    await shop.getByRole('button', { name: 'Pay & reserve' }).click();
     await shop.waitForURL('https://pay.shift4.com/link_1');
 
     const [order] = world.orders;

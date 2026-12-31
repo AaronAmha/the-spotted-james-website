@@ -230,6 +230,13 @@ test('a guest cannot add lines to the email the bar gets', () => {
   assert.equal(w.orders[0].Phone, '303 555 0100');
 });
 
+test('the bar is told to let the guest know, because the site says we will', () => {
+  const w = placed();
+  w.replies.push(session(), linkState('completed', 1));
+  ask(w);
+  assert.match(w.outbox[0].body, /Email the guest when it is set aside\./);
+});
+
 test('the email helps staff when a guest has no pickup number', () => {
   const w = placed();
   w.replies.push(linkState('completed', 1));

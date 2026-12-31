@@ -46,7 +46,7 @@ describe('pickup page', { concurrency: 4 }, () => {
     await page.clock.runFor(4100);
     await waitForText(page, 'TSJ-4K7P');
     const text = await main(page);
-    for (const part of [/You're all set/i, /Big Dill Tee \(M\) x 2/, /Nice Rack Tee \(L\) x 1/, /\$113\.40/, /1911 11th St/]) {
+    for (const part of [/You're all set/i, /We'll email you when your order is set aside\./, /Big Dill Tee \(M\) x 2/, /Nice Rack Tee \(L\) x 1/, /\$113\.40/, /1911 11th St/]) {
       assert.match(text, part);
     }
     assert.doesNotMatch(text, /Checking/i);
@@ -96,7 +96,7 @@ describe('pickup page', { concurrency: 4 }, () => {
     assert.doesNotMatch(html, /paid in person at the bar/);
     assert.match(html, /<strong>Merch orders<\/strong> \(merch\.html\)/);
     assert.match(html, /<strong>Shift4<\/strong>, our payment company\. We never see or store your card number\./);
-    assert.match(html, /Name Night, giveaway and merch order submissions/);
+    assert.match(html, /merch orders paid online, in private spreadsheets we control/);
     assert.match(html, /Last updated December 31, 2026/);
   });
 });

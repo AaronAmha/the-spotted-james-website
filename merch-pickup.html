@@ -78,6 +78,7 @@
       <li><a href="pool.html">Pool</a></li>
       <li><a href="parties.html">Private Parties</a></li>
       <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="merch.html">Merch</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -154,7 +155,7 @@
         el('pk-items').appendChild(li);
       });
       el('pk-order').hidden = false;
-      say("You're all set", 'Give this number at the bar, 1911 11th St. Take a screenshot so you have it handy.', 'directions.html', 'Get Directions');
+      say("You're all set", "We'll email you when your order is set aside. Give this number at the bar, 1911 11th St, and take a screenshot so you have it handy.", 'directions.html', 'Get Directions');
       try { localStorage.removeItem(CART_KEY); } catch (e) { /* private mode */ }
     }
 

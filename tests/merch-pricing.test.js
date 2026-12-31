@@ -67,15 +67,20 @@ for (const [name, items] of [
 test('CATALOG matches the shirts, prices and open sizes on merch.html', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'merch.html'), 'utf8');
   const onPage = {};
-  for (const [, id, name, price] of html.matchAll(
-    /data-product="([^"]+)"\s+data-name="([^"]+)"\s+data-price="([^"]+)"/g)) {
-    const inputs = [...html.matchAll(new RegExp(`<input type="radio" name="size-${id}" value="([^"]+)"([^>]*)>`, 'g'))];
+  for (const [card, id, name, price] of html.matchAll(
+    /<article [^>]*data-product="([^"]+)" data-name="([^"]+)"[^>]* data-price="([^"]+)"[\s\S]*?<\/article>/g)) {
+    const inputs = [...card.matchAll(/<input type="radio" name="[^"]+" value="([^"]+)"([^>]*)>/g)];
     onPage[id] = {
-      name,
+      name: name.replace('&rsquo;', "'"),
       cents: Math.round(Number(price) * 100),
       sizes: inputs.filter((m) => !/disabled/.test(m[2])).map((m) => m[1])
     };
   }
   assert.equal(Object.keys(onPage).length, 4);
   assert.deepEqual(JSON.parse(JSON.stringify(gs.CATALOG)), onPage);
+});
+
+test('the most of one shirt and size is the same as on merch.html', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'merch.html'), 'utf8');
+  assert.equal(gs.MAX_QTY, Number(html.match(/\bMAX = (\d+)/)[1]));
 });

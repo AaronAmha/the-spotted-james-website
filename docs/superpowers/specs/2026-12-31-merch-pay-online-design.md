@@ -33,6 +33,8 @@ shirts, sizes or total.
 
 ## Design
 **Merch page**
+- (Updated: the merch page was rebuilt the same day. Pay online now uses that
+  page's own order form: name, email, optional phone.)
 - The bag asks for a name plus a phone or email. The button reads
   "Pay & Reserve".
 - It sends product ids, sizes and quantities to the helper (no prices), then

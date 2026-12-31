@@ -30,13 +30,15 @@ async function startSite() {
    *   on:     whether the helper address is filled in
    *   helper: (fields) => reply object, 'offline', or { raw } for a non-JSON body
    *   pay:    'page' to land on a stand-in for Shift4, 'stay' to not leave
-   * The returned page has .sent (what the helper was sent) and .errors.
+   * The returned page has .sent (what the helper was sent), .mailed (orders
+   * the pay-at-the-bar form emailed through Web3Forms) and .errors.
    */
   async function open(url, { width = 390, height = 844, on = false, helper = () => 'offline', pay = 'page', bag, clock } = {}) {
     const context = await browser.newContext({ viewport: { width, height } });
     context.setDefaultTimeout(5000);
     const page = await context.newPage();
     page.sent = [];
+    page.mailed = [];
     page.errors = [];
     page.on('pageerror', (e) => page.errors.push(String(e)));
 
@@ -58,6 +60,10 @@ async function startSite() {
         headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json',
         body: reply.raw ?? JSON.stringify(reply)
       });
+    });
+    await context.route('https://api.web3forms.com/**', (route) => {
+      page.mailed.push(route.request().postDataJSON());
+      return route.fulfill({ headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{"success":true}' });
     });
     await context.route('https://pay.shift4.com/**', (route) => (pay === 'stay'
       ? route.fulfill({ status: 204 })
