@@ -33,16 +33,19 @@
     return need <= room + 1;
   }
 
-  // How many lines an element's text sits on, as drawn.
+  // How many lines an element's text sits on, as drawn. A piece starts a new
+  // line only if its middle is below the line so far, so smaller text next to
+  // bigger text (the number on the merch page's Bag button) stays one line.
   function lines(el) {
     var r = document.createRange(); r.selectNodeContents(el);
-    var tops = [];
-    [].forEach.call(r.getClientRects(), function (q) {
-      if (q.width < 1) return;
-      var t = Math.round(q.top);
-      if (!tops.some(function (x) { return Math.abs(x - t) < 4; })) tops.push(t);
+    var rects = [].filter.call(r.getClientRects(), function (q) { return q.width >= 1; });
+    rects.sort(function (a, b) { return a.top - b.top; });
+    var n = 0, bottom = -Infinity;
+    rects.forEach(function (q) {
+      if ((q.top + q.bottom) / 2 > bottom) { n++; bottom = q.bottom; }
+      else bottom = Math.max(bottom, q.bottom);
     });
-    return tops.length;
+    return n;
   }
 
   // Safety net: look at the full desktop header as actually drawn. Any menu
@@ -69,6 +72,9 @@
     // measure with animations off so a half-finished transition can't skew it
     nav.classList.add('nav--probe');
     var compact = desktop.matches && (!fits() || drawnBadly());
+    // settle on the restored layout before animations come back on; otherwise
+    // the button animates, which triggers another check, and never stops
+    void nav.offsetWidth;
     nav.classList.remove('nav--probe');
     if (compact === nav.classList.contains('nav--compact')) return;
     nav.classList.toggle('nav--compact', compact);

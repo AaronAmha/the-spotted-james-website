@@ -4,23 +4,28 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<title>Merch | The Spotted James | Boulder</title>
-<meta name="description" content="Official Spotted James merch. Tees, hoodies, hats and glassware from Boulder's late-night bar on 11th Street. Pick your size, grab your fit." />
+<title>Shirts &amp; Merch | The Spotted James | Boulder</title>
+<meta name="description" content="Spotted James shirts, $35 each. Big Dill, Nice Rack, You've Been Spotted and Great Taste. Reserve yours online and pay when you pick it up at the bar in downtown Boulder." />
 <meta name="author" content="The Spotted James" />
-<meta name="robots" content="noindex, nofollow" />
+<link rel="canonical" href="https://thespottedjames.com/merch.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#000000" />
 
 <!-- OPEN GRAPH / SOCIAL -->
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Merch | The Spotted James" />
-<meta property="og:description" content="Wear the bar. Tees, hoodies, hats and glassware from The Spotted James." />
+<meta property="og:url" content="https://thespottedjames.com/merch.html" />
+<meta property="og:title" content="Wear The Bar | The Spotted James" />
+<meta property="og:description" content="Four shirts, $35 each. Reserve online, pay at the bar." />
 <meta property="og:site_name" content="The Spotted James" />
-<meta property="og:image" content="https://thespottedjames.com/assets/real/ww-bartender-shirt.jpg" />
+<meta property="og:image" content="https://thespottedjames.com/assets/merch/share.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The backs of four Spotted James shirts: I'm Kind Of A Big Dill, Nice Rack, You've Been Spotted, and James Has Great Taste" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Merch | The Spotted James" />
-<meta name="twitter:description" content="Wear the bar. Official Spotted James merch." />
-<meta name="twitter:image" content="https://thespottedjames.com/assets/real/ww-bartender-shirt.jpg" />
+<meta name="twitter:title" content="Wear The Bar | The Spotted James" />
+<meta name="twitter:description" content="Four shirts, $35 each. Reserve online, pay at the bar." />
+<meta name="twitter:image" content="https://thespottedjames.com/assets/merch/share.jpg" />
 
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
@@ -34,760 +39,183 @@
 <link rel="stylesheet" href="styles.css" />
 
 <style>
-  /* =========================================================
-     MERCH — page-scoped styles. Everything else inherits
-     styles.css (tokens, nav, footer, .btn). Mobile-first:
-     one column, big tap targets, sticky cart bar on phones.
-     ========================================================= */
-
-  /* .page in styles.css is a 2-col grid built for Name Night.
-     This page manages its own sections, so reset to block. */
+  /* MERCH: page-scoped styles. Colors, header, footer, buttons and form
+     fields come from styles.css. */
   main.mx { display: block; padding: 0; }
+  .mx-wrap { width: min(1480px, 100%); margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
 
-  .mx-wrap {
-    width: min(1180px, 100%);
-    margin-inline: auto;
-    padding-inline: clamp(18px, 5vw, 40px);
+  /* ---------- Heading ---------- */
+  .mx-top {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 8px 40px;
+    padding-block: clamp(22px, 3.4vw, 44px) clamp(18px, 2.2vw, 28px);
   }
+  .mx-title {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(60px, 9vw, 124px); line-height: 0.86; letter-spacing: 0.01em;
+    text-transform: uppercase; color: var(--bone);
+  }
+  .mx-lead { font-size: 16px; line-height: 1.55; color: var(--smoke); max-width: 36ch; }
+  .mx-lead strong { font-weight: 500; color: var(--bone); }
 
-  /* ---------- HERO: the bartender shot, full bleed ---------- */
-  .mx-hero {
-    position: relative;
-    display: grid;
-    align-items: center;
-    overflow: hidden;
-    background: var(--ink);
-    border-bottom: 1px solid var(--line-soft);
-  }
-  @media (min-width: 768px) {
-    /* Copy left, photo right. Nothing sits on top of the shirt. */
-    .mx-hero {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      /* Fixed row height: without it the copy column dictates the height and
-         the photo never crops, leaving the shirt slogan below the fold. */
-      grid-template-rows: clamp(430px, 62vh, 560px);
-    }
-  }
-  .mx-hero__img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* Frame on the shirt itself: the slogan sits mid-torso, so hold the
-       crop there rather than drifting up to heads and ceiling. */
-    object-position: 54% 70%;
-  }
-  @media (min-width: 768px) {
-    .mx-hero__img {
-      grid-area: 1 / 2;
-      height: 100%;
-    }
-  }
-  /* Two-stop scrim: darkens the bottom for text, leaves the
-     shirt legible up top. */
-  .mx-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  @media (min-width: 768px) {
-    /* Soft seam where the photo meets the copy column. */
-    .mx-hero::after {
-      background: linear-gradient(to right, var(--ink) 46%, rgba(0,0,0,0.55) 53%, rgba(0,0,0,0) 66%);
-    }
-  }
-  .mx-hero__inner {
-    position: relative;
-    z-index: 2;
-    padding-block: clamp(28px, 6vw, 64px);
-  }
-  @media (min-width: 768px) {
-    .mx-hero__inner {
-      grid-area: 1 / 1;
-      align-self: center;
-      width: 100%;
-      max-width: 620px;
-      margin-left: auto;
-      padding-inline: clamp(24px, 5vw, 56px);
-    }
-  }
+  /* ---------- The shirts ---------- */
+  .mx-grid { display: grid; grid-template-columns: 1fr; gap: 28px 20px; }
+  @media (min-width: 600px)  { .mx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1080px) { .mx-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-  .mx-hero__eyebrow {
-    font-family: var(--script);
-    font-size: clamp(22px, 5vw, 30px);
-    color: var(--neon-soft);
-    line-height: 1;
-    margin-bottom: 6px;
-    text-shadow: 0 0 18px rgba(46,168,255,0.5);
-  }
-  .mx-hero__title {
-    font-family: var(--display);
-    font-size: clamp(52px, 14vw, 132px);
-    line-height: 0.86;
-    letter-spacing: 0.01em;
-    color: var(--bone);
-    margin: 0 0 14px;
-    text-transform: uppercase;
-  }
-  .mx-hero__lead {
-    font-family: var(--sans);
-    font-weight: 300;
-    font-size: clamp(14px, 3.4vw, 17px);
-    line-height: 1.65;
-    color: var(--smoke);
-    max-width: 46ch;
-    margin: 0 0 22px;
-  }
-  .mx-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-  /* On phones the shirt print fills the narrow crop, so overlaying the
-     headline on it is unreadable no matter how heavy the scrim. Split the
-     hero instead: photo on top, copy on solid black underneath. */
-  @media (max-width: 767px) {
-    .mx-hero { display: block; }
-    .mx-hero__img {
-      height: clamp(340px, 56vh, 460px);
-      object-position: 56% 72%;   /* hold the slogan in frame */
-    }
-    .mx-hero__inner { padding-block: clamp(20px, 5vw, 32px) clamp(30px, 8vw, 48px); }
-  }
-
-  /* ---------- Section headings ---------- */
-  .mx-section { padding-block: clamp(48px, 9vw, 92px); }
-  .mx-head { margin-bottom: clamp(26px, 5vw, 44px); }
-  .mx-head__kicker {
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--neon);
-    margin-bottom: 10px;
-  }
-  .mx-head__title {
-    font-family: var(--display);
-    font-size: clamp(34px, 8vw, 62px);
-    line-height: 0.92;
-    text-transform: uppercase;
-    color: var(--bone);
-    margin: 0;
-  }
-  .mx-head__sub {
-    font-family: var(--sans);
-    font-weight: 300;
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--smoke-soft);
-    max-width: 54ch;
-    margin: 12px 0 0;
-  }
-
-  /* ---------- FEATURED product: image + buy panel ---------- */
-  .mx-feature {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(22px, 4vw, 48px);
-    align-items: start;
-  }
-  @media (min-width: 900px) {
-    .mx-feature { grid-template-columns: 1.05fr 1fr; gap: 56px; }
-  }
-  .mx-feature__media {
-    position: relative;
-    border: 1px solid var(--line-soft);
-    background: var(--panel);
-    overflow: hidden;
-  }
-  /* Product shots are small source files (~184x297) on a dark ground.
-     Contain them on a stage rather than upscaling to full bleed, so
-     they stay crisp at every width. */
-  .mx-views {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 5;
-    padding: clamp(14px, 3vw, 28px);
-    background:
-      radial-gradient(ellipse at 50% 38%, rgba(46,168,255,0.16), rgba(0,0,0,0) 62%),
-      var(--ink-2);
-  }
-  .mx-view {
-    grid-area: 1 / 1;
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    opacity: 0;
-    transform: scale(0.985);
-    transition: opacity .3s, transform .3s;
-  }
-  .mx-view.is-active { opacity: 1; transform: scale(1); }
-
-  /* Front / Back toggle */
-  .mx-viewtabs {
-    display: flex;
-    border-top: 1px solid var(--line-soft);
-  }
-  .mx-viewtab {
-    flex: 1;
-    min-height: 44px;
-    background: transparent;
-    border: 0;
-    border-right: 1px solid var(--line-soft);
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--smoke-soft);
-    cursor: pointer;
-    transition: color .2s, background .2s;
-  }
-  .mx-viewtab:last-child { border-right: 0; }
-  .mx-viewtab:hover { color: var(--bone); }
-  .mx-viewtab.is-active { color: var(--ink); background: var(--neon); }
-  .mx-badge {
-    position: absolute;
-    top: 14px; left: 14px;
-    z-index: 2;
-    font-family: var(--sans);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink);
-    background: var(--neon);
-    padding: 7px 12px;
-  }
-
-  /* ---------- Buy panel ---------- */
-  .mx-buy { display: flex; flex-direction: column; }
-  .mx-buy__name {
-    font-family: var(--display);
-    font-size: clamp(32px, 7vw, 54px);
-    line-height: 0.94;
-    text-transform: uppercase;
-    color: var(--bone);
-    margin: 0 0 8px;
-  }
-  .mx-buy__price {
-    font-family: var(--sans);
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--neon);
-    margin: 0 0 16px;
-  }
-  .mx-buy__desc {
-    font-family: var(--sans);
-    font-weight: 300;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--smoke);
-    margin: 0 0 8px;
-  }
-  .mx-buy__meta {
-    font-family: var(--sans);
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--smoke-soft);
-    list-style: none;
-    padding: 0;
-    margin: 0 0 24px;
-  }
-  .mx-buy__meta li::before {
-    content: "•";
-    color: var(--neon);
-    margin-right: 8px;
-  }
-
-  /* ---------- Size picker ---------- */
-  .mx-label {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--smoke);
-    margin-bottom: 10px;
-  }
-  .mx-label__hint {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    letter-spacing: 0.06em;
-    text-transform: none;
-    font-size: 12px;
-    color: var(--smoke-soft);
-  }
-  .mx-sizes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 22px;
-  }
-  /* Radio-driven so it is keyboard and screen-reader native.
-     The input is visually hidden; the label is the chip. */
-  .mx-size { position: relative; }
-  .mx-size input {
-    position: absolute;
-    opacity: 0;
-    width: 100%; height: 100%;
-    left: 0; top: 0;
-    margin: 0;
-    cursor: pointer;
-  }
-  .mx-size span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 52px;
-    min-height: 46px;             /* comfortable tap target */
-    padding: 0 14px;
-    font-family: var(--sans);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    color: var(--smoke);
-    border: 1px solid var(--line-soft);
-    background: transparent;
-    transition: all .2s;
-    pointer-events: none;         /* the input above takes the click */
-  }
-  .mx-size input:hover + span { border-color: var(--neon); color: var(--bone); }
-  .mx-size input:checked + span {
-    border-color: var(--neon);
-    background: var(--neon);
-    color: var(--ink);
-    box-shadow: 0 0 16px rgba(46,168,255,0.45);
-  }
-  .mx-size input:focus-visible + span { outline: 2px solid var(--bone); outline-offset: 3px; }
-  .mx-size input:disabled + span {
-    opacity: 0.3;
-    text-decoration: line-through;
-    cursor: not-allowed;
-  }
-
-  /* ---------- Quantity stepper ---------- */
-  .mx-qty {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--line-soft);
-    margin-bottom: 20px;
-  }
-  .mx-qty button {
-    width: 46px; height: 46px;
-    background: transparent;
-    border: 0;
-    color: var(--smoke);
-    font-family: var(--sans);
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    transition: color .2s, background .2s;
-  }
-  .mx-qty button:hover { color: var(--ink); background: var(--neon); }
-  .mx-qty output {
-    min-width: 44px;
-    text-align: center;
-    font-family: var(--sans);
-    font-size: 15px;
-    color: var(--bone);
-  }
-
-  /* Inline validation message under Add to Cart */
-  .mx-note {
-    font-family: var(--sans);
-    font-size: 13px;
-    line-height: 1.6;
-    margin-top: 12px;
-    min-height: 20px;
-    color: var(--smoke-soft);
-  }
-  .mx-note--warn { color: #ff6e8a; }
-  .mx-note--ok { color: var(--neon-soft); }
-
-  /* ---------- Product grid ---------- */
-  .mx-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: clamp(16px, 3vw, 28px);
-  }
-  @media (max-width: 599px) {
-    /* Two-up on phones keeps the page from feeling endless. */
-    .mx-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  }
   .mx-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--line-soft);
-    background: var(--panel);
-    transition: border-color .25s, transform .25s;
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--glass-border); border-radius: var(--radius);
+    background: var(--panel); scroll-margin-top: 110px;
   }
-  .mx-card:hover { border-color: var(--line); transform: translateY(-3px); }
-  .mx-card__media {
-    position: relative;
-    overflow: hidden;
-    background: var(--ink-2);
-  }
-  .mx-card .mx-views { padding: clamp(10px, 2.5vw, 20px); aspect-ratio: 3 / 4; }
-  .mx-card .mx-viewtab { font-size: 11px; letter-spacing: 0.16em; min-height: 40px; }
-  .mx-card__blurb {
-    font-family: var(--sans);
-    font-weight: 300;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--smoke-soft);
-    margin: 0 0 14px;
-  }
-  @media (max-width: 599px) { .mx-card__blurb { display: none; } }
-  .mx-card__body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: clamp(12px, 2.5vw, 18px);
-  }
-  .mx-card__name {
-    font-family: var(--display);
-    font-size: clamp(18px, 4.4vw, 24px);
-    line-height: 1.04;
-    text-transform: uppercase;
-    color: var(--bone);
-    margin: 0 0 4px;
-  }
-  .mx-card__price {
-    font-family: var(--sans);
-    font-size: 14px;
-    color: var(--neon);
-    margin: 0 0 12px;
-  }
-  .mx-card__sizes { margin-bottom: 12px; }
-  .mx-card .mx-sizes { gap: 6px; margin-bottom: 0; }
-  .mx-card .mx-size span { min-width: 40px; min-height: 40px; padding: 0 8px; font-size: 12px; }
-  .mx-card__cta { margin-top: auto; }
-  .mx-card .mx-note { font-size: 12px; min-height: 16px; margin-top: 8px; }
-  .mx-soldout {
-    font-family: var(--sans);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--smoke-soft);
-    border: 1px solid var(--line-soft);
-    padding: 13px 26px;
-    text-align: center;
-  }
+  .mx-media { position: relative; }
+  .mx-views { display: grid; aspect-ratio: 740 / 1036; overflow: hidden; background: #cfc8bf; cursor: pointer; }
+  .mx-view { grid-area: 1 / 1; opacity: 0; transition: opacity .25s; }
+  .mx-view.is-active { opacity: 1; }
+  .mx-view img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* ---------- Cart button in the header row ---------- */
-  .mx-cartbtn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+  .mx-flip {
+    position: absolute; top: 10px; right: 10px; min-height: 40px; padding: 0 14px;
+    border: 0; border-radius: 999px; background: rgba(6, 8, 15, 0.84); color: var(--bone);
+    font-size: 13px; font-weight: 500;
   }
+  .mx-flip:hover { background: var(--ink); color: var(--neon-soft); }
+
+  .mx-body { display: flex; flex-direction: column; flex: 1; padding: 16px 16px 6px; }
+  .mx-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .mx-name {
+    font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1;
+    letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone);
+  }
+  .mx-price { font-size: 18px; font-weight: 500; color: var(--bone); }
+  .mx-blurb { font-size: 14px; line-height: 1.5; color: var(--smoke); margin: 8px 0 14px; }
+
+  /* Native radios under styled labels, so keyboards and screen readers work. */
+  .mx-fs { border: 0; min-width: 0; margin-top: auto; }
+  .mx-sizes { display: flex; gap: 6px; margin-bottom: 12px; }
+  .mx-size { position: relative; flex: 1 1 0; min-width: 0; }
+  .mx-size input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .mx-size span {
+    display: flex; align-items: center; justify-content: center; min-height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 8px;
+    font-size: 14px; font-weight: 500; color: var(--bone);
+    transition: background .15s, border-color .15s, color .15s; pointer-events: none;
+  }
+  .mx-size input:hover + span { border-color: var(--neon); }
+  .mx-size input:checked + span { background: var(--bone); border-color: var(--bone); color: var(--ink); }
+  .mx-size input:focus-visible + span { outline: 2px solid var(--neon); outline-offset: 3px; }
+  .mx-size input:disabled { cursor: not-allowed; }
+  .mx-size input:disabled + span { color: var(--smoke-soft); border-color: var(--line-soft); text-decoration: line-through; }
+  .mx-card .btn { min-height: 48px; font-size: 13px; letter-spacing: 0.12em; }
+  .mx-note { min-height: 20px; margin-top: 4px; font-size: 13px; line-height: 20px; color: #ff8fa3; }
+
+  /* ---------- Pickup ---------- */
+  .mx-pickup {
+    display: grid; overflow: hidden; margin-block: clamp(40px, 6vw, 80px);
+    border: 1px solid var(--glass-border); border-radius: 22px; background: var(--panel);
+  }
+  .mx-pickup__photo { min-height: 240px; }
+  .mx-pickup__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 70%; }
+  .mx-pickup__copy { padding: clamp(24px, 4vw, 52px); }
+  .mx-pickup h2 {
+    font-family: var(--display); font-weight: 400; font-size: clamp(38px, 4.6vw, 62px);
+    line-height: 0.94; text-transform: uppercase; color: var(--bone); margin-bottom: 20px;
+  }
+  .mx-steps { list-style: none; counter-reset: s; display: grid; gap: 14px; margin-bottom: 24px; }
+  .mx-steps li {
+    counter-increment: s; display: grid; grid-template-columns: 34px 1fr; align-items: baseline;
+    font-size: 16px; line-height: 1.5; color: var(--smoke);
+  }
+  .mx-steps li::before { content: counter(s); font-family: var(--display); font-size: 28px; line-height: 1; color: var(--neon); }
+  .mx-steps strong { font-weight: 500; color: var(--bone); }
+  .mx-where { font-size: 14px; line-height: 1.7; color: var(--smoke); margin-bottom: 22px; }
+  @media (min-width: 860px) {
+    .mx-pickup { grid-template-columns: 1.15fr 1fr; }
+    .mx-pickup__photo { position: relative; }
+    .mx-pickup__photo img { position: absolute; inset: 0; }
+  }
+  @media (max-width: 859px) { .mx-pickup__photo { height: 260px; } }
+
+  /* ---------- Bag button in the header ---------- */
+  .mx-cartbtn { display: inline-flex; align-items: center; gap: 8px; }
   .mx-cartbtn__count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 20px; height: 20px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: var(--neon);
-    color: var(--ink);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+    background: var(--neon); color: var(--ink); font-size: 12px; font-weight: 500; letter-spacing: 0;
   }
   .mx-cartbtn[data-empty="true"] .mx-cartbtn__count { display: none; }
 
-  /* ---------- Cart drawer ---------- */
-  .mx-drawer {
-    position: fixed;
-    top: 0; right: 0;
-    z-index: 300;
-    width: min(420px, 100%);
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    background: var(--ink-2);
-    border-left: 1px solid var(--line);
-    transform: translateX(100%);
-    transition: transform .3s cubic-bezier(.4,0,.2,1);
-    visibility: hidden;
-  }
-  .mx-drawer.is-open { transform: translateX(0); visibility: visible; }
+  /* ---------- Bag ---------- */
   .mx-scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 299;
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(2px);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .3s;
+    position: fixed; inset: 0; z-index: 299; background: rgba(0, 0, 0, 0.72);
+    opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
   }
   .mx-scrim.is-open { opacity: 1; visibility: visible; }
-  .mx-drawer__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 20px;
-    border-bottom: 1px solid var(--line-soft);
+  .mx-bag {
+    position: fixed; top: 0; right: 0; z-index: 300; width: min(440px, 100%); height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--glass-border);
+    transform: translateX(100%); visibility: hidden; transition: transform .25s ease-out, visibility .25s;
   }
-  .mx-drawer__title {
-    font-family: var(--display);
-    font-size: 26px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--bone);
-    margin: 0;
+  .mx-bag.is-open { transform: none; visibility: visible; }
+  .mx-bag__head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line-soft);
   }
-  .mx-drawer__close {
-    width: 44px; height: 44px;
-    display: grid;
-    place-items: center;
-    background: transparent;
-    border: 1px solid var(--line-soft);
-    color: var(--smoke);
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    transition: all .2s;
+  .mx-bag__title { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1; text-transform: uppercase; }
+  .mx-bag__close {
+    width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent;
+    color: var(--bone); font-size: 28px; line-height: 1;
   }
-  .mx-drawer__close:hover { border-color: var(--neon); color: var(--neon); }
-  .mx-drawer__body {
-    flex: 1;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 20px;
-  }
-  .mx-drawer__foot {
-    padding: 20px;
-    border-top: 1px solid var(--line-soft);
-    background: var(--panel);
-  }
+  .mx-bag__close:hover { color: var(--neon); }
+  .mx-bag__scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px calc(24px + env(safe-area-inset-bottom)); }
 
-  .mx-empty {
-    text-align: center;
-    padding: 40px 10px;
-    font-family: var(--sans);
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--smoke-soft);
-  }
-  .mx-empty__mark {
-    font-family: var(--script);
-    font-size: 34px;
-    color: var(--neon-soft);
-    display: block;
-    margin-bottom: 10px;
-  }
+  .mx-line { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line-soft); }
+  .mx-line img { width: 76px; height: 106px; object-fit: cover; border-radius: 8px; }
+  .mx-line__name { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.05; text-transform: uppercase; }
+  .mx-line__sub { font-size: 14px; color: var(--smoke); margin: 2px 0 8px; }
+  .mx-line__row { display: flex; align-items: center; gap: 12px; }
+  .mx-line__price { margin-left: auto; font-weight: 500; }
+  .mx-qty { display: inline-flex; align-items: center; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 8px; }
+  .mx-qty button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--bone); font-size: 18px; }
+  .mx-qty button:hover { color: var(--neon); }
+  .mx-qty output { min-width: 22px; text-align: center; font-size: 15px; }
+  .mx-link { padding: 10px 4px; border: 0; background: none; color: var(--smoke); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+  .mx-link:hover { color: var(--bone); }
 
-  .mx-line {
-    display: grid;
-    grid-template-columns: 68px 1fr;
-    gap: 14px;
-    padding-bottom: 18px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid var(--line-soft);
-  }
-  .mx-line:last-child { border-bottom: 0; margin-bottom: 0; }
-  .mx-line__thumb {
-    width: 68px; height: 85px;
-    object-fit: cover;
-    border: 1px solid var(--line-soft);
-    background: var(--panel);
-  }
-  .mx-line__name {
-    font-family: var(--display);
-    font-size: 18px;
-    line-height: 1.08;
-    text-transform: uppercase;
-    color: var(--bone);
-    margin: 0 0 3px;
-  }
-  .mx-line__variant {
-    font-family: var(--sans);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--smoke-soft);
-    margin: 0 0 8px;
-  }
-  .mx-line__row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .mx-line .mx-qty { margin-bottom: 0; }
-  .mx-line .mx-qty button { width: 34px; height: 34px; font-size: 16px; }
-  .mx-line .mx-qty output { min-width: 32px; font-size: 13px; }
-  .mx-line__price {
-    font-family: var(--sans);
-    font-size: 14px;
-    color: var(--bone);
-  }
-  .mx-line__remove {
-    background: none;
-    border: 0;
-    padding: 6px 0 0;
-    font-family: var(--sans);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--smoke-soft);
-    cursor: pointer;
-    transition: color .2s;
-  }
-  .mx-line__remove:hover { color: #ff6e8a; }
+  .mx-total { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; font-size: 16px; }
+  .mx-total strong { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; }
+  .mx-form { display: grid; gap: 14px; }
+  /* 16px stops iPhones zooming in when a field is tapped */
+  .mx-form .field input { font-size: 16px; padding: 12px; border-color: rgba(255, 255, 255, 0.24); }
+  .mx-form .field label { font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .mx-form .btn { min-height: 50px; font-size: 13px; letter-spacing: 0.12em; }
+  .mx-form .btn:disabled { opacity: 0.6; cursor: default; }
+  .mx-fine { font-size: 13px; line-height: 1.55; color: var(--smoke); }
+  .mx-error { padding: 12px 14px; border: 1px solid #ff8fa3; border-radius: 8px; font-size: 14px; line-height: 1.55; }
+  .mx-error a, .mx-done a { color: var(--neon); text-decoration: underline; text-underline-offset: 3px; }
 
-  .mx-totals {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    font-family: var(--sans);
-    margin-bottom: 6px;
-  }
-  .mx-totals__label {
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--smoke);
-  }
-  .mx-totals__value {
-    font-family: var(--display);
-    font-size: 30px;
-    color: var(--bone);
-  }
-  .mx-totals__note {
-    font-family: var(--sans);
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--smoke-soft);
-    margin: 0 0 16px;
-  }
+  .mx-empty, .mx-done { font-size: 15px; line-height: 1.6; color: var(--smoke); }
+  .mx-done h3 { font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase; color: var(--bone); margin-bottom: 10px; overflow-wrap: anywhere; }
+  .mx-done h3:focus { outline: none; }
+  .mx-done__box { margin: 18px 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--bone); }
+  .mx-done__num { font-family: var(--display); font-size: 30px; line-height: 1; letter-spacing: 0.04em; margin-bottom: 10px; }
+  .mx-empty .btn, .mx-done .btn { margin-top: 18px; }
 
-  /* ---------- Sticky mobile cart bar ---------- */
-  .mx-sticky {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 250;
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    background: rgba(6,8,15,0.96);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid var(--line);
-    transform: translateY(110%);
-    transition: transform .3s cubic-bezier(.4,0,.2,1);
-  }
-  .mx-sticky.is-shown { transform: translateY(0); }
-  .mx-sticky__meta {
-    font-family: var(--sans);
-    font-size: 12px;
-    line-height: 1.4;
-    color: var(--smoke);
-  }
-  .mx-sticky__meta strong {
-    display: block;
-    font-family: var(--display);
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--bone);
-    letter-spacing: 0.02em;
-  }
-  .mx-sticky .btn { padding: 13px 20px; }
-  @media (max-width: 899px) { .mx-sticky { display: flex; } }
-  /* Keep the last section clear of the sticky bar */
-  @media (max-width: 899px) { .mx-tail { padding-bottom: 110px; } }
-
-  /* ---------- Size guide table ---------- */
-  .mx-guide { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .mx-guide table {
-    width: 100%;
-    min-width: 460px;
-    border-collapse: collapse;
-    font-family: var(--sans);
-    font-size: 14px;
-  }
-  .mx-guide th, .mx-guide td {
-    text-align: left;
-    padding: 13px 16px;
-    border-bottom: 1px solid var(--line-soft);
-    color: var(--smoke);
-  }
-  .mx-guide th {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--neon);
-  }
-  .mx-guide tbody tr:hover td { color: var(--bone); background: rgba(46,168,255,0.05); }
-
-  /* ---------- Pickup strip ---------- */
-  .mx-pickup {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    padding: clamp(22px, 5vw, 40px);
-    text-align: center;
-  }
-  .mx-pickup__title {
-    font-family: var(--display);
-    font-size: clamp(28px, 6vw, 44px);
-    text-transform: uppercase;
-    color: var(--bone);
-    margin: 0 0 10px;
-  }
-  .mx-pickup__text {
-    font-family: var(--sans);
-    font-weight: 300;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--smoke);
-    max-width: 52ch;
-    margin: 0 auto 20px;
-  }
-
-  /* Toast confirmation on add-to-cart */
-  .mx-toast {
-    position: fixed;
-    left: 50%;
-    bottom: 24px;
-    z-index: 280;
-    transform: translate(-50%, 140%);
-    background: var(--neon);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    padding: 13px 22px;
-    transition: transform .3s cubic-bezier(.4,0,.2,1);
-    pointer-events: none;
-    max-width: calc(100% - 32px);
-    text-align: center;
-  }
-  .mx-toast.is-shown { transform: translate(-50%, 0); }
+  /* ---------- Bag bar on phones ---------- */
+  .mx-sticky { display: none; }
   @media (max-width: 899px) {
-    /* Sit above the sticky bar */
-    .mx-toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .mx-drawer, .mx-scrim, .mx-sticky, .mx-toast,
-    .mx-card, .mx-card__media img { transition: none; }
+    .mx-sticky.is-shown {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 250;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(6, 8, 15, 0.96); border-top: 1px solid var(--line); font-size: 15px;
+    }
+    body.has-bag .footer { padding-bottom: 96px; }
   }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"The Spotted James shirts","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Big Dill Tee","color":"Black","description":"Embroidered pickle in shades on the chest. The introduction on the back.","image":"https://thespottedjames.com/assets/merch/big-dill-back.jpg","brand":{"@type":"Brand","name":"The Spotted James"},"offers":{"@type":"Offer","price":"35","priceCurrency":"USD","availability":"https://schema.org/InStoreOnly","url":"https://thespottedjames.com/merch.html#big-dill"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Nice Rack Tee","color":"Olive","description":"Embroidered 8-ball on the chest. A compliment to our pool tables on the back.","image":"https://thespottedjames.com/assets/merch/nice-rack-back.jpg","brand":{"@type":"Brand","name":"The Spotted James"},"offers":{"@type":"Offer","price":"35","priceCurrency":"USD","availability":"https://schema.org/InStoreOnly","url":"https://thespottedjames.com/merch.html#nice-rack"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"You've Been Spotted Tee","color":"Black","description":"Embroidered red star on the chest. The words off our neon sign on the back.","image":"https://thespottedjames.com/assets/merch/been-spotted-back.jpg","brand":{"@type":"Brand","name":"The Spotted James"},"offers":{"@type":"Offer","price":"35","priceCurrency":"USD","availability":"https://schema.org/InStoreOnly","url":"https://thespottedjames.com/merch.html#been-spotted"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Great Taste Tee","color":"Natural","description":"Embroidered pickle with a drink on the chest. Same pickle, off the clock, on the back.","image":"https://thespottedjames.com/assets/merch/great-taste-back.jpg","brand":{"@type":"Brand","name":"The Spotted James"},"offers":{"@type":"Offer","price":"35","priceCurrency":"USD","availability":"https://schema.org/InStoreOnly","url":"https://thespottedjames.com/merch.html#great-taste"}}}]}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -808,6 +236,7 @@
       <li><a href="pool.html">Pool</a></li>
       <li><a href="parties.html">Private Parties</a></li>
       <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="merch.html" class="active">Merch</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -816,283 +245,180 @@
     <span></span><span></span><span></span>
   </button>
   <button class="nav__cta mx-cartbtn" type="button" id="cart-open" data-empty="true" aria-haspopup="dialog">
-    Cart <span class="mx-cartbtn__count" id="cart-count">0</span>
+    Bag <span class="mx-cartbtn__count" id="cart-count">0</span>
   </button>
 </header>
 
 <main id="main" class="mx">
 
-  <!-- ================= HERO ================= -->
-  <section class="mx-hero" aria-labelledby="mx-hero-h">
-    <picture>
-      <source srcset="assets/real/ww-bartender-shirt.webp" type="image/webp" />
-      <img src="assets/real/ww-bartender-shirt.jpg" class="mx-hero__img"
-           alt="A Spotted James bartender working the bar in the black I Support Your Bad Decisions tee"
-           width="1065" height="1600" fetchpriority="high" decoding="async" />
-    </picture>
-    <div class="mx-hero__inner mx-wrap">
-      <p class="mx-hero__eyebrow">Straight off the bar</p>
-      <h1 class="mx-hero__title" id="mx-hero-h">Wear<br/>The Bar</h1>
-      <p class="mx-hero__lead">Four shirts, embroidered up front and loud on the back. The same ones our bartenders close the night in. Pick a size, grab your fit, pick it up at the bar.</p>
-      <div class="mx-hero__actions">
-        <a class="btn" href="#shop">Shop The Drop</a>
-        <a class="btn btn--ghost" href="#sizing">Size Guide</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FEATURED ================= -->
-  <section class="mx-section mx-wrap" id="shop" aria-labelledby="mx-feat-h">
-    <div class="mx-head">
-      <p class="mx-head__kicker">The Drop</p>
-      <h2 class="mx-head__title" id="mx-feat-h">Big Dill Tee</h2>
-      <p class="mx-head__sub">Embroidered pickle on the front, the punchline on the back. Vintage-wash black, and the one people keep stopping our staff about.</p>
+  <div class="mx-wrap">
+    <div class="mx-top">
+      <h1 class="mx-title">Wear the bar</h1>
+      <p class="mx-lead"><strong>Four shirts, $35 each.</strong> Reserve yours here and pay when you pick it up at the bar.</p>
     </div>
 
-    <div class="mx-feature">
-      <div class="mx-feature__media">
-        <span class="mx-badge">Best Seller</span>
-        <!-- Front/back swap: both images stack, JS toggles is-active -->
-        <div class="mx-views" data-views>
-          <img class="mx-view is-active" data-view="front"
-               src="assets/merch/01_big_dill_front.jpg"
-               alt="Front of the black I&rsquo;m Kind Of A Big Dill tee with an embroidered pickle in sunglasses"
-               width="184" height="297" fetchpriority="high" decoding="async" />
-          <img class="mx-view" data-view="back"
-               src="assets/merch/01_big_dill_back.jpg"
-               alt="Back of the tee reading I&rsquo;m Kind Of A Big Dill, The Spotted James, Boulder CO"
-               width="188" height="294" loading="lazy" decoding="async" />
-        </div>
-        <div class="mx-viewtabs" role="group" aria-label="View front or back">
-          <button type="button" class="mx-viewtab is-active" data-show="front">Front</button>
-          <button type="button" class="mx-viewtab" data-show="back">Back</button>
-        </div>
-      </div>
+    <!-- SHIRTS
+         Sold out of a size?  Add  disabled  to that size's <input>, like Great Taste 2XL.
+         New photos?          Overwrite the files in assets/merch/ (740 x 1036, plus the -480.webp copy). -->
+    <div class="mx-grid" id="shop">
 
-      <div class="mx-buy"
-           data-product="big-dill-tee"
-           data-name="Big Dill Tee"
-           data-price="35"
-           data-image="assets/merch/01_big_dill_back.jpg">
-        <h3 class="mx-buy__name">&ldquo;I&rsquo;m Kind Of<br/>A Big Dill&rdquo;</h3>
-        <p class="mx-buy__price">$35</p>
-        <p class="mx-buy__desc">Vintage-wash black tee. Embroidered pickle-in-shades on the left chest, full back print with the star and Boulder, CO underneath. Soft, heavyweight, built to survive a Saturday.</p>
-        <ul class="mx-buy__meta">
-          <li>Embroidered front detail, screen-printed back</li>
-          <li>Unisex fit, runs true to size</li>
-          <li>Printed in Colorado</li>
-        </ul>
-
-        <fieldset style="border:0; padding:0; margin:0;">
-          <legend class="mx-label" style="width:100%;">
-            <span>Select Size</span>
-            <a class="mx-label__hint" href="#sizing">Size guide</a>
-          </legend>
-          <div class="mx-sizes" role="radiogroup" aria-label="Big Dill Tee size">
-            <label class="mx-size"><input type="radio" name="size-big-dill-tee" value="XS" /><span>XS</span></label>
-            <label class="mx-size"><input type="radio" name="size-big-dill-tee" value="S" /><span>S</span></label>
-            <label class="mx-size"><input type="radio" name="size-big-dill-tee" value="M" /><span>M</span></label>
-            <label class="mx-size"><input type="radio" name="size-big-dill-tee" value="L" /><span>L</span></label>
-            <label class="mx-size"><input type="radio" name="size-big-dill-tee" value="XL" /><span>XL</span></label>
-            <label class="mx-size"><input type="radio" name="size-big-dill-tee" value="2XL" /><span>2XL</span></label>
+      <article class="mx-card" id="big-dill" data-product="big-dill-tee" data-name="Big Dill Tee" data-color="Black" data-price="35" data-image="assets/merch/big-dill-back-480.webp">
+        <div class="mx-media">
+          <div class="mx-views">
+            <picture class="mx-view is-active" data-view="back"><source type="image/webp" srcset="assets/merch/big-dill-back-480.webp 480w, assets/merch/big-dill-back.webp 740w" sizes="(min-width:1080px) 24vw, (min-width:600px) 46vw, 92vw" /><img src="assets/merch/big-dill-back.jpg" alt="Back of the black tee: I&rsquo;m Kind Of A Big Dill, The Spotted James, Boulder, CO" width="740" height="1036" fetchpriority="high" decoding="async" /></picture>
+            <picture class="mx-view" data-view="front" aria-hidden="true"><source type="image/webp" srcset="assets/merch/big-dill-front-480.webp 480w, assets/merch/big-dill-front.webp 740w" sizes="(min-width:1080px) 24vw, (min-width:600px) 46vw, 92vw" /><img src="assets/merch/big-dill-front.jpg" alt="Front of the black tee with a small embroidered pickle in sunglasses on the chest" width="740" height="1036" loading="lazy" decoding="async" /></picture>
           </div>
-        </fieldset>
-
-        <div class="mx-label">Quantity</div>
-        <div class="mx-qty" data-qty>
-          <button type="button" data-step="-1" aria-label="Decrease quantity">&minus;</button>
-          <output data-qty-value aria-live="polite">1</output>
-          <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+          <button type="button" class="mx-flip" data-flip>See <span>front</span><i class="sr-only"> of Big Dill Tee</i></button>
         </div>
-
-        <button class="btn btn--block" type="button" data-add>Add To Cart</button>
-        <p class="mx-note" data-note role="status" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= GRID ================= -->
-  <section class="mx-section mx-wrap" aria-labelledby="mx-grid-h">
-    <div class="mx-head">
-      <p class="mx-head__kicker">The Rest Of It</p>
-      <h2 class="mx-head__title" id="mx-grid-h">The Collection</h2>
-      <p class="mx-head__sub">Four shirts, printed in small batches. Tap front or back to see both sides. When a size is gone it stays gone until the next run.</p>
-    </div>
-
-    <div class="mx-grid">
-
-      <article class="mx-card"
-               data-product="pool-hall-tee"
-               data-name="Nice Rack Tee"
-               data-price="35"
-               data-image="assets/merch/02_pool_hall_back.jpg">
-        <div class="mx-card__media">
-          <div class="mx-views" data-views>
-            <img class="mx-view is-active" data-view="front" src="assets/merch/02_pool_hall_front.jpg" alt="Front of the olive Nice Rack tee with an embroidered 8-ball" width="184" height="297" loading="lazy" decoding="async" />
-            <img class="mx-view" data-view="back" src="assets/merch/02_pool_hall_back.jpg" alt="Back of the olive tee reading Nice Rack, The Spotted James" width="188" height="294" loading="lazy" decoding="async" />
-          </div>
-          <div class="mx-viewtabs" role="group" aria-label="View front or back">
-            <button type="button" class="mx-viewtab is-active" data-show="front">Front</button>
-            <button type="button" class="mx-viewtab" data-show="back">Back</button>
-          </div>
-        </div>
-        <div class="mx-card__body">
-          <h3 class="mx-card__name">Nice Rack Tee</h3>
-          <p class="mx-card__price">$35</p>
-          <p class="mx-card__blurb">Olive wash, embroidered 8-ball front, pool-hall punchline back.</p>
-          <div class="mx-card__sizes">
-            <div class="mx-sizes" role="radiogroup" aria-label="Nice Rack Tee size">
-              <label class="mx-size"><input type="radio" name="size-pool-hall-tee" value="S" /><span>S</span></label>
-              <label class="mx-size"><input type="radio" name="size-pool-hall-tee" value="M" /><span>M</span></label>
-              <label class="mx-size"><input type="radio" name="size-pool-hall-tee" value="L" /><span>L</span></label>
-              <label class="mx-size"><input type="radio" name="size-pool-hall-tee" value="XL" /><span>XL</span></label>
-              <label class="mx-size"><input type="radio" name="size-pool-hall-tee" value="2XL" /><span>2XL</span></label>
+        <div class="mx-body">
+          <div class="mx-row"><h2 class="mx-name">Big Dill Tee</h2><p class="mx-price">$35</p></div>
+          <p class="mx-blurb">Black. Embroidered pickle in shades on the chest. The introduction on the back.</p>
+          <fieldset class="mx-fs">
+            <legend class="sr-only">Big Dill Tee size</legend>
+            <div class="mx-sizes">
+              <label class="mx-size"><input type="radio" name="size-big-dill" value="XS" /><span>XS</span></label>
+              <label class="mx-size"><input type="radio" name="size-big-dill" value="S" /><span>S</span></label>
+              <label class="mx-size"><input type="radio" name="size-big-dill" value="M" /><span>M</span></label>
+              <label class="mx-size"><input type="radio" name="size-big-dill" value="L" /><span>L</span></label>
+              <label class="mx-size"><input type="radio" name="size-big-dill" value="XL" /><span>XL</span></label>
+              <label class="mx-size"><input type="radio" name="size-big-dill" value="2XL" /><span>2XL</span></label>
             </div>
-          </div>
-          <div class="mx-card__cta">
-            <button class="btn btn--block" type="button" data-add>Add To Cart</button>
-            <p class="mx-note" data-note role="status" aria-live="polite"></p>
-          </div>
+          </fieldset>
+          <button class="btn btn--solid btn--block" type="button" data-add>Add to bag</button>
+          <p class="mx-note" data-note role="status" aria-live="polite"></p>
         </div>
       </article>
 
-      <article class="mx-card"
-               data-product="been-spotted-tee"
-               data-name="You've Been Spotted"
-               data-price="35"
-               data-image="assets/merch/03_been_spotted_back.jpg">
-        <div class="mx-card__media">
-          <div class="mx-views" data-views>
-            <img class="mx-view is-active" data-view="front" src="assets/merch/03_been_spotted_front.jpg" alt="Front of the black You&rsquo;ve Been Spotted tee with an embroidered red star" width="184" height="297" loading="lazy" decoding="async" />
-            <img class="mx-view" data-view="back" src="assets/merch/03_been_spotted_back.jpg" alt="Back of the tee reading You&rsquo;ve Been Spotted, Boulder, Colorado" width="188" height="294" loading="lazy" decoding="async" />
+      <article class="mx-card" id="nice-rack" data-product="pool-hall-tee" data-name="Nice Rack Tee" data-color="Olive" data-price="35" data-image="assets/merch/nice-rack-back-480.webp">
+        <div class="mx-media">
+          <div class="mx-views">
+            <picture class="mx-view is-active" data-view="back"><source type="image/webp" srcset="assets/merch/nice-rack-back-480.webp 480w, assets/merch/nice-rack-back.webp 740w" sizes="(min-width:1080px) 24vw, (min-width:600px) 46vw, 92vw" /><img src="assets/merch/nice-rack-back.jpg" alt="Back of the olive tee: Nice Rack, The Spotted James" width="740" height="1036" loading="lazy" decoding="async" /></picture>
+            <picture class="mx-view" data-view="front" aria-hidden="true"><source type="image/webp" srcset="assets/merch/nice-rack-front-480.webp 480w, assets/merch/nice-rack-front.webp 740w" sizes="(min-width:1080px) 24vw, (min-width:600px) 46vw, 92vw" /><img src="assets/merch/nice-rack-front.jpg" alt="Front of the olive tee with a small embroidered 8-ball on the chest" width="740" height="1036" loading="lazy" decoding="async" /></picture>
           </div>
-          <div class="mx-viewtabs" role="group" aria-label="View front or back">
-            <button type="button" class="mx-viewtab is-active" data-show="front">Front</button>
-            <button type="button" class="mx-viewtab" data-show="back">Back</button>
-          </div>
+          <button type="button" class="mx-flip" data-flip>See <span>front</span><i class="sr-only"> of Nice Rack Tee</i></button>
         </div>
-        <div class="mx-card__body">
-          <h3 class="mx-card__name">You&rsquo;ve Been Spotted</h3>
-          <p class="mx-card__price">$35</p>
-          <p class="mx-card__blurb">Black wash, embroidered red star front, house slogan on the back.</p>
-          <div class="mx-card__sizes">
-            <div class="mx-sizes" role="radiogroup" aria-label="You've Been Spotted size">
-              <label class="mx-size"><input type="radio" name="size-been-spotted-tee" value="S" /><span>S</span></label>
-              <label class="mx-size"><input type="radio" name="size-been-spotted-tee" value="M" /><span>M</span></label>
-              <label class="mx-size"><input type="radio" name="size-been-spotted-tee" value="L" /><span>L</span></label>
-              <label class="mx-size"><input type="radio" name="size-been-spotted-tee" value="XL" /><span>XL</span></label>
-              <label class="mx-size"><input type="radio" name="size-been-spotted-tee" value="2XL" /><span>2XL</span></label>
+        <div class="mx-body">
+          <div class="mx-row"><h2 class="mx-name">Nice Rack Tee</h2><p class="mx-price">$35</p></div>
+          <p class="mx-blurb">Olive. Embroidered 8-ball on the chest. A compliment to our pool tables on the back.</p>
+          <fieldset class="mx-fs">
+            <legend class="sr-only">Nice Rack Tee size</legend>
+            <div class="mx-sizes">
+              <label class="mx-size"><input type="radio" name="size-nice-rack" value="S" /><span>S</span></label>
+              <label class="mx-size"><input type="radio" name="size-nice-rack" value="M" /><span>M</span></label>
+              <label class="mx-size"><input type="radio" name="size-nice-rack" value="L" /><span>L</span></label>
+              <label class="mx-size"><input type="radio" name="size-nice-rack" value="XL" /><span>XL</span></label>
+              <label class="mx-size"><input type="radio" name="size-nice-rack" value="2XL" /><span>2XL</span></label>
             </div>
-          </div>
-          <div class="mx-card__cta">
-            <button class="btn btn--block" type="button" data-add>Add To Cart</button>
-            <p class="mx-note" data-note role="status" aria-live="polite"></p>
-          </div>
+          </fieldset>
+          <button class="btn btn--solid btn--block" type="button" data-add>Add to bag</button>
+          <p class="mx-note" data-note role="status" aria-live="polite"></p>
         </div>
       </article>
 
-      <article class="mx-card"
-               data-product="great-taste-tee"
-               data-name="Great Taste Tee"
-               data-price="35"
-               data-image="assets/merch/04_great_taste_back.jpg">
-        <div class="mx-card__media">
-          <div class="mx-views" data-views>
-            <img class="mx-view is-active" data-view="front" src="assets/merch/04_great_taste_front.jpg" alt="Front of the natural Great Taste tee with an embroidered pickle holding a glass" width="184" height="297" loading="lazy" decoding="async" />
-            <img class="mx-view" data-view="back" src="assets/merch/04_great_taste_back.jpg" alt="Back of the tee reading James Has Great Taste, ask around" width="188" height="294" loading="lazy" decoding="async" />
+      <article class="mx-card" id="been-spotted" data-product="been-spotted-tee" data-name="You&rsquo;ve Been Spotted Tee" data-color="Black" data-price="35" data-image="assets/merch/been-spotted-back-480.webp">
+        <div class="mx-media">
+          <div class="mx-views">
+            <picture class="mx-view is-active" data-view="back"><source type="image/webp" srcset="assets/merch/been-spotted-back-480.webp 480w, assets/merch/been-spotted-back.webp 740w" sizes="(min-width:1080px) 24vw, (min-width:600px) 46vw, 92vw" /><img src="assets/merch/been-spotted-back.jpg" alt="Back of the black tee: You&rsquo;ve Been Spotted, Boulder, Colorado" width="740" height="1036" loading="lazy" decoding="async" /></picture>
+            <picture class="mx-view" data-view="front" aria-hidden="true"><source type="image/webp" srcset="assets/merch/been-spotted-front-480.webp 480w, assets/merch/been-spotted-front.webp 740w" sizes="(min-width:1080px) 24vw, (min-width:600px) 46vw, 92vw" /><img src="assets/merch/been-spotted-front.jpg" alt="Front of the black tee with a small embroidered red star on the chest" width="740" height="1036" loading="lazy" decoding="async" /></picture>
           </div>
-          <div class="mx-viewtabs" role="group" aria-label="View front or back">
-            <button type="button" class="mx-viewtab is-active" data-show="front">Front</button>
-            <button type="button" class="mx-viewtab" data-show="back">Back</button>
-          </div>
+          <button type="button" class="mx-flip" data-flip>See <span>front</span><i class="sr-only"> of You&rsquo;ve Been Spotted Tee</i></button>
         </div>
-        <div class="mx-card__body">
-          <h3 class="mx-card__name">Great Taste Tee</h3>
-          <p class="mx-card__price">$35</p>
-          <p class="mx-card__blurb">Natural cream, embroidered lounging pickle, full-color back print.</p>
-          <div class="mx-card__sizes">
-            <div class="mx-sizes" role="radiogroup" aria-label="Great Taste Tee size">
-              <label class="mx-size"><input type="radio" name="size-great-taste-tee" value="S" /><span>S</span></label>
-              <label class="mx-size"><input type="radio" name="size-great-taste-tee" value="M" /><span>M</span></label>
-              <label class="mx-size"><input type="radio" name="size-great-taste-tee" value="L" /><span>L</span></label>
-              <label class="mx-size"><input type="radio" name="size-great-taste-tee" value="XL" /><span>XL</span></label>
-              <label class="mx-size"><input type="radio" name="size-great-taste-tee" value="2XL" disabled /><span>2XL</span></label>
+        <div class="mx-body">
+          <div class="mx-row"><h2 class="mx-name">You&rsquo;ve Been Spotted Tee</h2><p class="mx-price">$35</p></div>
+          <p class="mx-blurb">Black. Embroidered red star on the chest. The words off our neon sign on the back.</p>
+          <fieldset class="mx-fs">
+            <legend class="sr-only">You&rsquo;ve Been Spotted Tee size</legend>
+            <div class="mx-sizes">
+              <label class="mx-size"><input type="radio" name="size-been-spotted" value="S" /><span>S</span></label>
+              <label class="mx-size"><input type="radio" name="size-been-spotted" value="M" /><span>M</span></label>
+              <label class="mx-size"><input type="radio" name="size-been-spotted" value="L" /><span>L</span></label>
+              <label class="mx-size"><input type="radio" name="size-been-spotted" value="XL" /><span>XL</span></label>
+              <label class="mx-size"><input type="radio" name="size-been-spotted" value="2XL" /><span>2XL</span></label>
             </div>
+          </fieldset>
+          <button class="btn btn--solid btn--block" type="button" data-add>Add to bag</button>
+          <p class="mx-note" data-note role="status" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <article class="mx-card" id="great-taste" data-product="great-taste-tee" data-name="Great Taste Tee" data-color="Natural" data-price="35" data-image="assets/merch/great-taste-back-480.webp">
+        <div class="mx-media">
+          <div class="mx-views">
+            <picture class="mx-view is-active" data-view="back"><source type="image/webp" srcset="assets/merch/great-taste-back-480.webp 480w, assets/merch/great-taste-back.webp 740w" sizes="(min-width:1080px) 24vw, (min-width:600px) 46vw, 92vw" /><img src="assets/merch/great-taste-back.jpg" alt="Back of the natural tee: James Has Great Taste, a pickle in sunglasses lounging in a chair, Ask Around" width="740" height="1036" loading="lazy" decoding="async" /></picture>
+            <picture class="mx-view" data-view="front" aria-hidden="true"><source type="image/webp" srcset="assets/merch/great-taste-front-480.webp 480w, assets/merch/great-taste-front.webp 740w" sizes="(min-width:1080px) 24vw, (min-width:600px) 46vw, 92vw" /><img src="assets/merch/great-taste-front.jpg" alt="Front of the natural tee with a small embroidered pickle holding a drink on the chest" width="740" height="1036" loading="lazy" decoding="async" /></picture>
           </div>
-          <div class="mx-card__cta">
-            <button class="btn btn--block" type="button" data-add>Add To Cart</button>
-            <p class="mx-note" data-note role="status" aria-live="polite"></p>
-          </div>
+          <button type="button" class="mx-flip" data-flip>See <span>front</span><i class="sr-only"> of Great Taste Tee</i></button>
+        </div>
+        <div class="mx-body">
+          <div class="mx-row"><h2 class="mx-name">Great Taste Tee</h2><p class="mx-price">$35</p></div>
+          <p class="mx-blurb">Natural. Embroidered pickle with a drink on the chest. Same pickle, off the clock, on the back.</p>
+          <fieldset class="mx-fs">
+            <legend class="sr-only">Great Taste Tee size</legend>
+            <div class="mx-sizes">
+              <label class="mx-size"><input type="radio" name="size-great-taste" value="S" /><span>S</span></label>
+              <label class="mx-size"><input type="radio" name="size-great-taste" value="M" /><span>M</span></label>
+              <label class="mx-size"><input type="radio" name="size-great-taste" value="L" /><span>L</span></label>
+              <label class="mx-size"><input type="radio" name="size-great-taste" value="XL" /><span>XL</span></label>
+              <label class="mx-size"><input type="radio" name="size-great-taste" value="2XL" disabled /><span>2XL<i class="sr-only"> sold out</i></span></label>
+            </div>
+          </fieldset>
+          <button class="btn btn--solid btn--block" type="button" data-add>Add to bag</button>
+          <p class="mx-note" data-note role="status" aria-live="polite"></p>
         </div>
       </article>
 
     </div>
-  </section>
+    <noscript><p class="mx-lead" style="margin-top:20px;">Ordering here needs JavaScript. You can also email your shirt and size to thespottedjames@gmail.com.</p></noscript>
 
-  <!-- ================= SIZE GUIDE ================= -->
-  <section class="mx-section mx-wrap" id="sizing" aria-labelledby="mx-size-h">
-    <div class="mx-head">
-      <p class="mx-head__kicker">Fit</p>
-      <h2 class="mx-head__title" id="mx-size-h">Size Guide</h2>
-      <p class="mx-head__sub">Unisex fit, true to size. Between two sizes? Size up. All four shirts are a heavyweight vintage wash, so they hold their shape after a wash.</p>
-    </div>
-    <div class="mx-guide">
-      <table>
-        <caption class="sr-only">Garment measurements in inches</caption>
-        <thead>
-          <tr><th scope="col">Size</th><th scope="col">Chest</th><th scope="col">Length</th><th scope="col">Fits</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>XS</td><td>32&ndash;34"</td><td>27"</td><td>Slim</td></tr>
-          <tr><td>S</td><td>35&ndash;37"</td><td>28"</td><td>Standard</td></tr>
-          <tr><td>M</td><td>38&ndash;41"</td><td>29"</td><td>Standard</td></tr>
-          <tr><td>L</td><td>42&ndash;45"</td><td>30"</td><td>Relaxed</td></tr>
-          <tr><td>XL</td><td>46&ndash;49"</td><td>31"</td><td>Relaxed</td></tr>
-          <tr><td>2XL</td><td>50&ndash;53"</td><td>32"</td><td>Oversized</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= PICKUP ================= -->
-  <section class="mx-section mx-wrap mx-tail" aria-labelledby="mx-pick-h">
-    <div class="mx-pickup">
-      <h2 class="mx-pickup__title" id="mx-pick-h">Pick It Up At The Bar</h2>
-      <p class="mx-pickup__text">Everything is pickup only for now. Build your order, send it over, and we will set it aside behind the bar at 1911 11th Street. Pay when you grab it. No shipping, no waiting on a truck.</p>
-      <a class="btn" href="directions.html">Get Directions</a>
-    </div>
-  </section>
+    <!-- PICKUP -->
+    <section class="mx-pickup" aria-labelledby="mx-pick-h">
+      <picture class="mx-pickup__photo"><source srcset="assets/real/ww-neon-cu.webp" type="image/webp" /><img src="assets/real/ww-neon-cu.jpg" alt="The You&rsquo;ve Been Spotted neon sign glowing over a packed bar" width="1600" height="1065" loading="lazy" decoding="async" /></picture>
+      <div class="mx-pickup__copy">
+        <h2 id="mx-pick-h">Pick it up at the bar</h2>
+        <ol class="mx-steps">
+          <li><span><strong>Reserve your shirt.</strong> No card needed.</span></li>
+          <li><span><strong>We email you</strong> when it&rsquo;s set aside.</span></li>
+          <li><span><strong>Pay when you grab it.</strong> Check the size before you do.</span></li>
+        </ol>
+        <p class="mx-where">1911 11th St, Suite 100, Boulder<br/>Mon&ndash;Thu 6PM&ndash;2AM, Fri&ndash;Sun 4PM&ndash;2AM<br/>We&rsquo;re 21+, so bring a valid ID.</p>
+        <a class="btn btn--ghost" href="directions.html">Get directions</a>
+      </div>
+    </section>
+  </div>
 
 </main>
 
-<!-- ================= CART DRAWER ================= -->
-<div class="mx-scrim" id="cart-scrim" hidden></div>
-<aside class="mx-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
-  <div class="mx-drawer__head">
-    <h2 class="mx-drawer__title" id="cart-title">Your Bag</h2>
-    <button class="mx-drawer__close" type="button" id="cart-close" aria-label="Close cart">&times;</button>
+<!-- BAG -->
+<div class="mx-scrim" id="bag-scrim"></div>
+<aside class="mx-bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+  <div class="mx-bag__head">
+    <h2 class="mx-bag__title" id="bag-title">Your bag</h2>
+    <button class="mx-bag__close" type="button" id="bag-close" aria-label="Close bag">&times;</button>
   </div>
-  <div class="mx-drawer__body" id="cart-body"></div>
-  <div class="mx-drawer__foot">
-    <div class="mx-totals">
-      <span class="mx-totals__label">Total</span>
-      <span class="mx-totals__value" id="cart-total">$0</span>
+  <div class="mx-bag__scroll" id="bag-scroll">
+    <div id="bag-message"></div>
+    <div id="bag-order" hidden>
+      <div id="bag-lines"></div>
+      <div class="mx-total"><span>Total, due at pickup</span><strong id="bag-total">$0</strong></div>
+      <form class="mx-form" id="o-form">
+        <div class="field"><label for="o-name">Name</label><input id="o-name" name="name" type="text" autocomplete="name" maxlength="80" pattern=".*\S.*" title="Tell us your name" required /></div>
+        <div class="field"><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" maxlength="120" required /></div>
+        <div class="field"><label for="o-phone">Phone (optional)</label><input id="o-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></div>
+        <!-- Honeypot spam trap (must stay empty) -->
+        <input type="checkbox" name="botcheck" id="o-bot" style="display:none" tabindex="-1" autocomplete="off" />
+        <div class="mx-error" id="o-error" role="alert" hidden></div>
+        <button class="btn btn--solid btn--block" type="submit" id="o-send">Reserve my order</button>
+        <p class="mx-fine">Nothing to pay now. We email you when your order is set aside, and you pay at the bar. 21+ with valid ID.</p>
+      </form>
     </div>
-    <p class="mx-totals__note">Pickup only at 1911 11th St. Pay at the bar when you collect.</p>
-    <a class="btn btn--block" id="cart-checkout" href="contact.html?subject=Merch%20Order">Reserve My Order</a>
   </div>
 </aside>
 
-<!-- Sticky mobile cart bar -->
+<!-- Bag bar on phones -->
 <div class="mx-sticky" id="sticky-bar">
-  <div class="mx-sticky__meta">
-    <strong id="sticky-total">$0</strong>
-    <span id="sticky-count">0 items</span>
-  </div>
-  <button class="btn" type="button" id="sticky-open">View Bag</button>
+  <span id="sticky-text"></span>
+  <button class="btn btn--solid" type="button" id="sticky-open">View bag</button>
 </div>
-
-<div class="mx-toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer class="footer">
   <div class="footer__grid">
@@ -1166,292 +492,241 @@
 
 <script>
 /* =========================================================
-   MERCH CART
-   Cart lives in localStorage so a refresh (or a walk to the
-   bar) does not lose the bag. Storage is wrapped in try/catch
-   because private-mode Safari throws on write.
+   MERCH BAG AND ORDERS
+   The bag is kept in this browser (localStorage). "Reserve my
+   order" emails the order to the bar through Web3Forms, the
+   same service as the contact form. No payment is taken.
    ========================================================= */
 (function(){
   'use strict';
 
-  var KEY = 'tsj-merch-cart-v2';   /* v2: catalog repriced to $35 */
+  var KEY = 'tsj-merch-cart-v2', MAX = 10;
+  var ENDPOINT = 'https://api.web3forms.com/submit';
+  var ACCESS_KEY = '63626f14-3b8c-4067-8fdb-90b2c3025fb1';
+  var BAR_EMAIL = 'thespottedjames@gmail.com';
 
-  var els = {
-    body:      document.getElementById('cart-body'),
-    total:     document.getElementById('cart-total'),
-    count:     document.getElementById('cart-count'),
-    openBtn:   document.getElementById('cart-open'),
-    closeBtn:  document.getElementById('cart-close'),
-    drawer:    document.getElementById('cart-drawer'),
-    scrim:     document.getElementById('cart-scrim'),
-    sticky:    document.getElementById('sticky-bar'),
-    stickyTot: document.getElementById('sticky-total'),
-    stickyCnt: document.getElementById('sticky-count'),
-    stickyBtn: document.getElementById('sticky-open'),
-    checkout:  document.getElementById('cart-checkout'),
-    toast:     document.getElementById('toast')
-  };
+  function $(id){ return document.getElementById(id); }
+  function all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
-  /* ---------- state ---------- */
-  var cart = load();
+  /* ---------- catalog: read from the shirts on the page ---------- */
+  var catalog = {};
+  all('[data-product]').forEach(function(el){
+    catalog[el.dataset.product] = {
+      name: el.dataset.name, color: el.dataset.color, image: el.dataset.image,
+      price: parseFloat(el.dataset.price),
+      sizes: all('input[type="radio"]:not(:disabled)', el).map(function(i){ return i.value; })
+    };
+  });
 
-  function load() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      var parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) { return []; }
+  /* ---------- bag: [{id, size, qty}] ---------- */
+  var bag = load();
+  var orderNo = null;      // kept through retries so a repeat email is easy to spot
+  var sending = false;
+
+  // Saved bags can be old. Keep only shirts and sizes still for sale; prices
+  // and names always come from the page.
+  function load(){
+    var saved;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    return (Array.isArray(saved) ? saved : []).filter(function(l){
+      return l && catalog.hasOwnProperty(l.id) && catalog[l.id].sizes.indexOf(l.size) > -1 && l.qty >= 1;
+    }).map(function(l){ return { id: l.id, size: l.size, qty: Math.min(MAX, Math.floor(l.qty)) }; });
   }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* private mode */ }
-  }
-
-  function money(n) {
-    // Whole-dollar prices; keep cents only when they exist.
-    return '$' + (n % 1 === 0 ? n.toFixed(0) : n.toFixed(2));
-  }
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
-  }
-  function lineId(id, size) { return id + '::' + size; }
-
-  /* ---------- mutations ---------- */
-  function addItem(item) {
-    var key = lineId(item.id, item.size);
-    var found = null;
-    for (var i = 0; i < cart.length; i++) {
-      if (lineId(cart[i].id, cart[i].size) === key) { found = cart[i]; break; }
-    }
-    if (found) { found.qty += item.qty; }
-    else { cart.push(item); }
-    save();
+  function changed(){
+    orderNo = null;
+    try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch (e) { /* private mode */ }
     render();
   }
-  function setQty(key, qty) {
-    for (var i = 0; i < cart.length; i++) {
-      if (lineId(cart[i].id, cart[i].size) === key) {
-        if (qty <= 0) { cart.splice(i, 1); }
-        else { cart[i].qty = Math.min(qty, 99); }
-        break;
-      }
-    }
-    save();
-    render();
-  }
-  function removeItem(key) { setQty(key, 0); }
-
-  /* ---------- render ---------- */
-  function totals() {
-    var n = 0, sum = 0;
-    for (var i = 0; i < cart.length; i++) {
-      n += cart[i].qty;
-      sum += cart[i].qty * cart[i].price;
-    }
-    return { count: n, sum: sum };
+  function count(){ return bag.reduce(function(n, l){ return n + l.qty; }, 0); }
+  function sum(){ return bag.reduce(function(n, l){ return n + l.qty * catalog[l.id].price; }, 0); }
+  function money(n){ return '$' + (n % 1 ? n.toFixed(2) : n); }
+  function shirts(n){ return n + (n === 1 ? ' shirt' : ' shirts'); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
   }
 
-  function render() {
-    var t = totals();
-
-    els.count.textContent = t.count;
-    els.openBtn.setAttribute('data-empty', t.count === 0 ? 'true' : 'false');
-    els.total.textContent = money(t.sum);
-    els.stickyTot.textContent = money(t.sum);
-    els.stickyCnt.textContent = t.count === 1 ? '1 item' : t.count + ' items';
-    els.sticky.classList.toggle('is-shown', t.count > 0);
-    els.checkout.style.display = t.count === 0 ? 'none' : '';
-
-    if (cart.length === 0) {
-      els.body.innerHTML =
-        '<div class="mx-empty">' +
-          '<span class="mx-empty__mark">Nothing yet</span>' +
-          'Your bag is empty. Pick a size and add something before the good ones go.' +
-        '</div>';
-      return;
-    }
-
-    var html = '';
-    for (var i = 0; i < cart.length; i++) {
-      var it = cart[i];
-      var key = lineId(it.id, it.size);
-      html +=
-        '<div class="mx-line" data-key="' + esc(key) + '">' +
-          '<img class="mx-line__thumb" src="' + esc(it.image) + '" alt="" width="68" height="85" loading="lazy" />' +
-          '<div>' +
-            '<h3 class="mx-line__name">' + esc(it.name) + '</h3>' +
-            '<p class="mx-line__variant">Size ' + esc(it.size) + '</p>' +
-            '<div class="mx-line__row">' +
-              '<div class="mx-qty">' +
-                '<button type="button" data-line-step="-1" aria-label="Decrease quantity of ' + esc(it.name) + '">&minus;</button>' +
-                '<output aria-live="polite">' + it.qty + '</output>' +
-                '<button type="button" data-line-step="1" aria-label="Increase quantity of ' + esc(it.name) + '">+</button>' +
-              '</div>' +
-              '<span class="mx-line__price">' + money(it.qty * it.price) + '</span>' +
-            '</div>' +
-            '<button class="mx-line__remove" type="button" data-remove>Remove</button>' +
-          '</div>' +
-        '</div>';
-    }
-    els.body.innerHTML = html;
+  /* ---------- draw ---------- */
+  function render(){
+    var n = count();
+    $('cart-count').textContent = n;
+    $('cart-open').dataset.empty = String(n === 0);
+    $('cart-open').setAttribute('aria-label', n ? 'Open bag, ' + shirts(n) : 'Open bag, empty');
+    $('sticky-text').textContent = shirts(n) + ', ' + money(sum());
+    $('sticky-bar').classList.toggle('is-shown', n > 0);
+    document.body.classList.toggle('has-bag', n > 0);
+    $('bag-total').textContent = money(sum());
+    $('bag-order').hidden = n === 0;
+    $('o-error').hidden = true;
+    $('bag-message').innerHTML = n ? '' :
+      '<div class="mx-empty"><p>Nothing in here yet. Pick a shirt and a size.</p>' +
+      '<button class="btn btn--block" type="button" data-close>Back to the shirts</button></div>';
+    $('bag-lines').innerHTML = bag.map(function(l, i){
+      var p = catalog[l.id], what = esc(p.name) + ', size ' + esc(l.size);
+      return '<div class="mx-line" data-i="' + i + '">' +
+        '<img src="' + esc(p.image) + '" alt="" width="76" height="106" />' +
+        '<div><h3 class="mx-line__name">' + esc(p.name) + '</h3>' +
+        '<p class="mx-line__sub">' + esc(p.color) + ', size ' + esc(l.size) + '</p>' +
+        '<div class="mx-line__row"><div class="mx-qty">' +
+          '<button type="button" data-line-step="-1" aria-label="One less ' + what + '">&minus;</button>' +
+          '<output>' + l.qty + '</output>' +
+          '<button type="button" data-line-step="1" aria-label="One more ' + what + '">+</button>' +
+        '</div><button class="mx-link" type="button" data-remove aria-label="Remove ' + what + '">Remove</button>' +
+        '<span class="mx-line__price">' + money(l.qty * p.price) + '</span></div></div></div>';
+    }).join('');
   }
 
-  /* ---------- drawer ---------- */
+  $('bag-lines').addEventListener('click', function(e){
+    var row = e.target.closest('.mx-line');
+    if (!row || sending) return;
+    var i = +row.dataset.i, step = e.target.dataset.lineStep, remove = e.target.hasAttribute('data-remove');
+    if (!step && !remove) return;
+    if (remove) bag[i].qty = 0; else bag[i].qty = Math.min(MAX, bag[i].qty + (+step));
+    if (bag[i].qty < 1) bag.splice(i, 1);
+    changed();
+    // The buttons were redrawn: put keyboard focus back where it was.
+    var again = document.querySelector('.mx-line[data-i="' + i + '"] [data-line-step="' + step + '"]');
+    (again || $('bag-close')).focus();
+  });
+
+  /* ---------- open and close ---------- */
   var lastFocus = null;
-
-  function openCart() {
-    lastFocus = document.activeElement;
-    els.scrim.hidden = false;
-    // next frame so the transition actually runs
-    requestAnimationFrame(function(){
-      els.drawer.classList.add('is-open');
-      els.scrim.classList.add('is-open');
-    });
-    els.drawer.setAttribute('aria-hidden', 'false');
+  function openBag(){
+    if (!$('bag').classList.contains('is-open')) lastFocus = document.activeElement;
+    $('bag').classList.add('is-open');
+    $('bag-scrim').classList.add('is-open');
+    $('bag-scroll').scrollTop = 0;
     document.body.style.overflow = 'hidden';
-    els.closeBtn.focus();
-    document.addEventListener('keydown', onKeydown);
+    $('bag-close').focus();
   }
-  function closeCart() {
-    els.drawer.classList.remove('is-open');
-    els.scrim.classList.remove('is-open');
-    els.drawer.setAttribute('aria-hidden', 'true');
+  function closeBag(){
+    $('bag').classList.remove('is-open');
+    $('bag-scrim').classList.remove('is-open');
     document.body.style.overflow = '';
-    document.removeEventListener('keydown', onKeydown);
-    setTimeout(function(){ els.scrim.hidden = true; }, 300);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus) lastFocus.focus();
+    if (!sending) render();     // clears a finished order's confirmation
   }
-  function onKeydown(e) {
-    if (e.key === 'Escape') { closeCart(); return; }
+  $('cart-open').addEventListener('click', openBag);
+  $('sticky-open').addEventListener('click', openBag);
+  $('bag-close').addEventListener('click', closeBag);
+  $('bag-scrim').addEventListener('click', closeBag);
+  $('bag-message').addEventListener('click', function(e){ if (e.target.closest('[data-close]')) closeBag(); });
+  document.addEventListener('keydown', function(e){
+    if (!$('bag').classList.contains('is-open')) return;
+    if (e.key === 'Escape') { closeBag(); return; }
     if (e.key !== 'Tab') return;
-    // Trap focus inside the drawer while it is open.
-    var f = els.drawer.querySelectorAll('button, [href], input, select, textarea');
-    var list = [];
-    for (var i = 0; i < f.length; i++) {
-      if (f[i].offsetParent !== null || f[i] === document.activeElement) list.push(f[i]);
-    }
-    if (!list.length) return;
-    var first = list[0], last = list[list.length - 1];
+    var f = all('button:not(:disabled), a[href], input', $('bag')).filter(function(x){ return x.offsetParent !== null; });
+    var first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
+  });
 
-  els.openBtn.addEventListener('click', openCart);
-  els.stickyBtn.addEventListener('click', openCart);
-  els.closeBtn.addEventListener('click', closeCart);
-  els.scrim.addEventListener('click', closeCart);
-
-  /* ---------- cart line controls (delegated) ---------- */
-  els.body.addEventListener('click', function(e){
-    var line = e.target.closest('.mx-line');
-    if (!line) return;
-    var key = line.getAttribute('data-key');
-
-    if (e.target.hasAttribute('data-remove')) { removeItem(key); return; }
-
-    var step = e.target.getAttribute('data-line-step');
-    if (step) {
-      for (var i = 0; i < cart.length; i++) {
-        if (lineId(cart[i].id, cart[i].size) === key) {
-          setQty(key, cart[i].qty + parseInt(step, 10));
-          return;
-        }
-      }
+  /* ---------- shirts: back / front, size, add ---------- */
+  all('[data-product]').forEach(function(card){
+    var note = card.querySelector('[data-note]');
+    var flip = card.querySelector('[data-flip]');
+    function turn(){
+      var side = card.querySelector('.mx-view.is-active').dataset.view === 'back' ? 'front' : 'back';
+      all('.mx-view', card).forEach(function(v){
+        var on = v.dataset.view === side;
+        v.classList.toggle('is-active', on);
+        if (on) v.removeAttribute('aria-hidden'); else v.setAttribute('aria-hidden', 'true');
+      });
+      flip.querySelector('span').textContent = side === 'back' ? 'front' : 'back';
     }
-  });
+    flip.addEventListener('click', turn);
+    card.querySelector('.mx-views').addEventListener('click', turn);
+    card.addEventListener('change', function(){ note.textContent = ''; });
 
-  /* ---------- toast ---------- */
-  var toastTimer = null;
-  function toast(msg) {
-    els.toast.textContent = msg;
-    els.toast.classList.add('is-shown');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){
-      els.toast.classList.remove('is-shown');
-    }, 2600);
-  }
-
-  /* ---------- featured quantity stepper ---------- */
-  document.querySelectorAll('[data-qty]').forEach(function(box){
-    var out = box.querySelector('[data-qty-value]');
-    box.addEventListener('click', function(e){
-      var step = e.target.getAttribute('data-step');
-      if (!step) return;
-      var next = Math.min(99, Math.max(1, parseInt(out.textContent, 10) + parseInt(step, 10)));
-      out.textContent = next;
-    });
-  });
-
-  /* ---------- front / back view toggle ---------- */
-  document.querySelectorAll('.mx-viewtabs').forEach(function(tabs){
-    // The image stack is the sibling .mx-views within the same media box.
-    var media = tabs.parentElement;
-    var stack = media.querySelector('[data-views]');
-    if (!stack) return;
-
-    tabs.addEventListener('click', function(e){
-      var want = e.target.getAttribute('data-show');
-      if (!want) return;
-
-      stack.querySelectorAll('.mx-view').forEach(function(img){
-        img.classList.toggle('is-active', img.getAttribute('data-view') === want);
-      });
-      tabs.querySelectorAll('.mx-viewtab').forEach(function(b){
-        b.classList.toggle('is-active', b === e.target);
-      });
-    });
-  });
-
-  /* ---------- add to cart ---------- */
-  document.querySelectorAll('[data-add]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      // The product root is whichever ancestor carries data-product.
-      var root = btn.closest('[data-product]');
-      if (!root) return;
-
-      var note = root.querySelector('[data-note]');
-      var checked = root.querySelector('input[type="radio"]:checked');
-
-      if (!checked) {
-        if (note) {
-          note.textContent = 'Pick a size first.';
-          note.className = 'mx-note mx-note--warn';
-        }
-        var firstSize = root.querySelector('input[type="radio"]:not(:disabled)');
-        if (firstSize) firstSize.focus();
+    card.querySelector('[data-add]').addEventListener('click', function(){
+      var picked = card.querySelector('input[type="radio"]:checked');
+      if (!picked) {
+        note.textContent = 'Pick a size first.';
+        card.querySelector('input[type="radio"]:not(:disabled)').focus();
         return;
       }
-
-      var qtyOut = root.querySelector('[data-qty-value]');
-      var qty = qtyOut ? parseInt(qtyOut.textContent, 10) : 1;
-
-      addItem({
-        id:    root.getAttribute('data-product'),
-        name:  root.getAttribute('data-name'),
-        price: parseFloat(root.getAttribute('data-price')),
-        image: root.getAttribute('data-image'),
-        size:  checked.value,
-        qty:   qty
-      });
-
-      if (note) {
-        note.textContent = 'Added: ' + checked.value + ' × ' + qty;
-        note.className = 'mx-note mx-note--ok';
-      }
-      toast('Added to bag');
+      if (sending) { openBag(); return; }
+      var id = card.dataset.product;
+      var line = bag.filter(function(l){ return l.id === id && l.size === picked.value; })[0];
+      if (line) line.qty = Math.min(MAX, line.qty + 1);
+      else bag.push({ id: id, size: picked.value, qty: 1 });
+      changed();
+      openBag();
     });
   });
 
-  /* Clear a "pick a size" warning as soon as a size is chosen. */
-  document.querySelectorAll('[data-product]').forEach(function(root){
-    root.addEventListener('change', function(e){
-      if (e.target.type !== 'radio') return;
-      var note = root.querySelector('[data-note]');
-      if (note && note.classList.contains('mx-note--warn')) {
-        note.textContent = '';
-        note.className = 'mx-note';
-      }
+  /* ---------- send the order ---------- */
+  function newOrderNo(){
+    var abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', out = 'SJ-', r = new Uint32Array(4);
+    crypto.getRandomValues(r);
+    for (var i = 0; i < 4; i++) out += abc[r[i] % abc.length];
+    return out;
+  }
+  function itemLines(){
+    return bag.map(function(l){
+      var p = catalog[l.id];
+      return l.qty + ' x ' + p.name + ' (' + p.color + '), size ' + l.size;
+    });
+  }
+
+  $('o-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (sending || !bag.length) return;
+    sending = true;
+    orderNo = orderNo || newOrderNo();
+
+    var name = $('o-name').value.trim(), email = $('o-email').value.trim(), phone = $('o-phone').value.trim();
+    var lines = itemLines(), total = money(sum()), btn = $('o-send');
+    var order = {
+      access_key: ACCESS_KEY,
+      subject: 'Merch order ' + orderNo + ': ' + shirts(count()) + ', ' + total + ' | ' + name,
+      from_name: 'thespottedjames.com merch page',
+      order_number: orderNo,
+      name: name,
+      email: email,
+      phone: phone || 'not given',
+      items: lines.join('\n'),
+      total: total + ', due at pickup'
+    };
+    if ($('o-bot').checked) order.botcheck = true;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    $('o-error').hidden = true;
+
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (stop) stop.abort(); }, 20000);
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(order),
+      signal: stop ? stop.signal : undefined
+    }).then(function(r){
+      return r.json().then(function(d){ if (!r.ok || !d.success) throw new Error('not accepted'); });
+    }).then(function(){
+      sending = false;
+      bag = [];
+      changed();
+      $('bag-message').innerHTML =
+        '<div class="mx-done"><h3 tabindex="-1" id="done-h">You&rsquo;re set, ' + esc(name.split(/\s+/)[0]) + '</h3>' +
+        '<p>We&rsquo;ll email <strong>' + esc(email) + '</strong> when your order is set aside. Screenshot this for pickup.</p>' +
+        '<div class="mx-done__box"><p class="mx-done__num">' + esc(order.order_number) + '</p>' +
+        lines.map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') +
+        '<p>' + esc(total) + ', pay at the bar</p></div>' +
+        '<p>1911 11th St, Suite 100, Boulder. 21+ with valid ID. <a href="directions.html">Directions and hours</a></p>' +
+        '<button class="btn btn--block" type="button" data-close>Done</button></div>';
+      $('bag-scroll').scrollTop = 0;
+      if ($('bag').classList.contains('is-open')) $('done-h').focus();
+    }).catch(function(){
+      sending = false;
+      var body = 'Order ' + order.order_number + '\n' + order.items + '\nTotal: ' + order.total + '\n\nName: ' + name + '\nPhone: ' + order.phone;
+      $('o-error').innerHTML = 'That didn&rsquo;t go through. Your bag is saved, so try again, or ' +
+        '<a href="mailto:' + BAR_EMAIL + '?subject=' + encodeURIComponent(order.subject) + '&amp;body=' + encodeURIComponent(body) + '">email us this order</a>.';
+      $('o-error').hidden = false;
+    }).then(function(){
+      clearTimeout(timer);
+      btn.disabled = false;
+      btn.textContent = 'Reserve my order';
     });
   });
 
