@@ -1,3 +1,4 @@
 # GitHub Pages build settings.
-# docs/ holds internal design notes and build plans; keep them off the live site.
-exclude: [docs]
+# docs/ holds internal design notes and build plans, server/ holds the code
+# behind the merch checkout, and tests/ checks it. Keep them off the live site.
+exclude: [docs, server, tests]
