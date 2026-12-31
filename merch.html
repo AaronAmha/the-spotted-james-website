@@ -557,7 +557,7 @@
     font-size: 20px;
     line-height: 1;
     cursor: pointer;
-    transition: all .2s;
+    transition: border-color .2s, color .2s;   /* not "all": that also delays it showing, so it could not take focus */
   }
   .mx-drawer__close:hover { border-color: var(--neon); color: var(--neon); }
   .mx-drawer__body {
@@ -671,6 +671,36 @@
     line-height: 1.6;
     color: var(--smoke-soft);
     margin: 0 0 16px;
+  }
+
+  /* Pay online form, in the foot of the bag */
+  .mx-drawer [hidden] { display: none; }
+  .mx-pay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .mx-pay__full { grid-column: 1 / -1; }
+  .mx-pay .field { min-width: 0; }
+  .mx-pay .field label { font-size: 11px; letter-spacing: 0.14em; }
+  /* 16px stops iPhones zooming in when a field is tapped */
+  .mx-pay .field input { width: 100%; min-height: 44px; font-size: 16px; }
+  .mx-pay__hint {
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--smoke-soft);
+    margin: 0;
+  }
+  .mx-pay__hint a { color: var(--neon); }
+  .mx-pay .mx-note { margin: 0; min-height: 0; }
+  .mx-pay .mx-note:empty { display: none; }
+  .mx-pay .btn[disabled] { opacity: .6; cursor: default; }
+  /* Short screens (a phone on its side): scroll the whole bag, not just the
+     shirts, so the button can always be reached. */
+  @media (max-height: 640px) {
+    .mx-drawer--pay { overflow-y: auto; }
+    .mx-drawer--pay .mx-drawer__body { flex: none; overflow: visible; }
   }
 
   /* ---------- Sticky mobile cart bar ---------- */
@@ -1058,7 +1088,9 @@
   <section class="mx-section mx-wrap mx-tail" aria-labelledby="mx-pick-h">
     <div class="mx-pickup">
       <h2 class="mx-pickup__title" id="mx-pick-h">Pick It Up At The Bar</h2>
-      <p class="mx-pickup__text">Everything is pickup only for now. Build your order, send it over, and we will set it aside behind the bar at 1911 11th Street. Pay when you grab it. No shipping, no waiting on a truck.</p>
+      <!-- data-pay: "bar" shows while paying online is off, "online" once it is on -->
+      <p class="mx-pickup__text" data-pay="bar">Everything is pickup only for now. Build your order, send it over, and we will set it aside behind the bar at 1911 11th Street. Pay when you grab it. No shipping, no waiting on a truck.</p>
+      <p class="mx-pickup__text" data-pay="online" hidden>Everything is pickup only for now. Pay online, then pick it up at the bar. We will set your order aside for you at 1911 11th Street. No shipping, no waiting on a truck.</p>
       <a class="btn" href="directions.html">Get Directions</a>
     </div>
   </section>
@@ -1078,8 +1110,19 @@
       <span class="mx-totals__label">Total</span>
       <span class="mx-totals__value" id="cart-total">$0</span>
     </div>
-    <p class="mx-totals__note">Pickup only at 1911 11th St. Pay at the bar when you collect.</p>
-    <a class="btn btn--block" id="cart-checkout" href="contact.html?subject=Merch%20Order">Reserve My Order</a>
+    <p class="mx-totals__note" data-pay="bar">Pickup only at 1911 11th St. Pay at the bar when you collect.</p>
+    <a class="btn btn--block" id="cart-checkout" data-pay="bar" href="contact.html?subject=Merch%20Order">Reserve My Order</a>
+    <p class="mx-totals__note" data-pay="online" hidden>Pickup only at 1911 11th St. Any sales tax is shown before you pay.</p>
+    <form class="mx-pay" id="pay-form" data-pay="online" hidden novalidate>
+      <div class="field mx-pay__full"><label for="pay-name">Name</label><input id="pay-name" name="name" type="text" autocomplete="name" maxlength="100" /></div>
+      <div class="field"><label for="pay-phone">Phone</label><input id="pay-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+      <div class="field"><label for="pay-email">Email</label><input id="pay-email" name="email" type="email" autocomplete="email" maxlength="200" /></div>
+      <!-- Spam trap: people never see this -->
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+      <p class="mx-pay__hint mx-pay__full">Phone or email, whichever you prefer. <a href="privacy.html">Privacy Policy</a></p>
+      <p class="mx-note mx-note--warn mx-pay__full" id="pay-note" role="alert"></p>
+      <button class="btn btn--block mx-pay__full" type="submit" id="pay-submit">Pay &amp; Reserve</button>
+    </form>
   </div>
 </aside>
 
@@ -1164,6 +1207,7 @@
   })();
 </script>
 
+<script src="assets/merch-pay.js"></script>
 <script>
 /* =========================================================
    MERCH CART
@@ -1189,6 +1233,9 @@
     stickyCnt: document.getElementById('sticky-count'),
     stickyBtn: document.getElementById('sticky-open'),
     checkout:  document.getElementById('cart-checkout'),
+    payForm:   document.getElementById('pay-form'),
+    payNote:   document.getElementById('pay-note'),
+    payBtn:    document.getElementById('pay-submit'),
     toast:     document.getElementById('toast')
   };
 
@@ -1262,6 +1309,8 @@
     els.stickyCnt.textContent = t.count === 1 ? '1 item' : t.count + ' items';
     els.sticky.classList.toggle('is-shown', t.count > 0);
     els.checkout.style.display = t.count === 0 ? 'none' : '';
+    els.payForm.style.display = t.count === 0 ? 'none' : '';
+    els.payNote.textContent = '';   // the bag changed, so an old message may no longer apply
 
     if (cart.length === 0) {
       els.body.innerHTML =
@@ -1307,10 +1356,10 @@
     requestAnimationFrame(function(){
       els.drawer.classList.add('is-open');
       els.scrim.classList.add('is-open');
+      els.closeBtn.focus();   // only works once the drawer is showing
     });
     els.drawer.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    els.closeBtn.focus();
     document.addEventListener('keydown', onKeydown);
   }
   function closeCart() {
@@ -1333,7 +1382,8 @@
     }
     if (!list.length) return;
     var first = list[0], last = list[list.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (!els.drawer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
@@ -1454,6 +1504,56 @@
       }
     });
   });
+
+  /* ---------- pay online ----------
+     Off until the helper's address is set in assets/merch-pay.js. While it is
+     off, "Reserve My Order" goes to the contact page as before. */
+  var pay = window.TSJMerchPay;
+  if (pay && pay.isOn()) {
+    document.querySelectorAll('[data-pay]').forEach(function(el){
+      el.hidden = el.getAttribute('data-pay') !== 'online';
+    });
+    els.drawer.classList.add('mx-drawer--pay');
+  }
+
+  function setPaying(on) {
+    els.payBtn.disabled = on;
+    els.payBtn.textContent = on ? 'Opening checkout…' : 'Pay & Reserve';
+  }
+
+  els.payForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (els.payBtn.disabled) return;   // already on its way
+
+    var f = els.payForm.elements;
+    var name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
+    if (!name) {
+      els.payNote.textContent = 'Please add your name.';
+      f.name.focus();
+      return;
+    }
+    if (!phone && !email) {
+      els.payNote.textContent = 'Please add a phone number or an email.';
+      f.phone.focus();
+      return;
+    }
+
+    els.payNote.textContent = '';
+    setPaying(true);
+    pay.createOrder({
+      name: name, phone: phone, email: email, gotcha: f._gotcha.value,
+      // No prices: the helper sets those.
+      items: cart.map(function(it){ return { id: it.id, size: it.size, qty: it.qty }; })
+    }).then(function(order){
+      window.location.assign(order.payUrl);   // the bag is kept until payment is confirmed
+    }, function(err){
+      setPaying(false);
+      els.payNote.textContent = err.message;
+    });
+  });
+
+  /* Coming back from Shift4, phones restore the page as it was left. */
+  window.addEventListener('pageshow', function(){ setPaying(false); });
 
   render();
 })();
