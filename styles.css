@@ -41,6 +41,14 @@
   font-display: swap;
   src: url('assets/fonts/inter.woff2') format('woff2');
 }
+/* Only downloaded on pages that use it (the CU NEXT TUESDAY card) */
+@font-face {
+  font-family: 'Saira Stencil One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/saira-stencil-one-400.woff2') format('woff2');
+}
 
 /* ---- Metric-matched fallbacks: text occupies the same box
         before and after the web font loads, so swapping in the
@@ -3334,3 +3342,58 @@ body.has-action-bar .email-toast { bottom: calc(72px + env(safe-area-inset-botto
 }
 .event-card__pool:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* CU NEXT TUESDAY card (events page): black, red and stencil, matching /cunt/ */
+.event-card--cunext {
+  --cu-red: #E10600;
+  --cu-red-text: #FF3B28; /* brighter, so small text is readable on black */
+  background: #000;
+  border-color: rgba(225,6,0,0.45);
+}
+.event-card--cunext:hover { border-color: var(--cu-red); box-shadow: 0 0 14px rgba(225,6,0,0.35); }
+.event-card--cunext.event-card--today {
+  background: #000;
+  border-color: var(--cu-red);
+  box-shadow: 0 0 24px rgba(225,6,0,0.4);
+}
+.event-card--cunext .event-card__today-tag { background: var(--cu-red-text); box-shadow: 0 0 12px rgba(225,6,0,0.6); }
+.event-card--cunext .event-card__day { color: var(--cu-red-text); text-shadow: none; }
+.event-card--cunext .event-card__title,
+.event-card__sound,
+.event-card__mark { font-family: 'Saira Stencil One', 'Arial Black', Impact, sans-serif; font-weight: 400; }
+.event-card--cunext .event-card__title { color: #fff; letter-spacing: 0.02em; }
+.event-card__sound {
+  font-size: 17px; letter-spacing: 0.06em; line-height: 1.1; text-transform: uppercase;
+  color: var(--cu-red-text); margin: 2px 0 8px;
+}
+.event-card--cunext .event-card__photo {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  border-color: rgba(225,6,0,0.3);
+}
+/* Two slow red light beams, as on the night's own page */
+.event-card--cunext .event-card__photo::before,
+.event-card--cunext .event-card__photo::after {
+  content: ''; position: absolute; top: -30%; left: 50%; width: 130px; height: 190%;
+  transform-origin: 50% 0; transform: translateX(-50%) rotate(16deg);
+  background: linear-gradient(90deg, transparent 15%, rgba(225,6,0,0.4) 42%, rgba(255,60,40,0.7) 50%, rgba(225,6,0,0.4) 58%, transparent 85%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  filter: blur(6px);
+  animation: cunext-sweep 14s ease-in-out infinite alternate;
+}
+.event-card--cunext .event-card__photo::after {
+  transform: translateX(-50%) rotate(-20deg); opacity: 0.55;
+  animation-duration: 19s; animation-direction: alternate-reverse;
+}
+.event-card__mark {
+  position: relative; z-index: 1;
+  font-size: 36px; letter-spacing: 0.08em; line-height: 1; color: #fff;
+  text-shadow: 0 0 14px rgba(0,0,0,0.8);
+}
+@keyframes cunext-sweep {
+  from { transform: translateX(-50%) rotate(26deg); }
+  to   { transform: translateX(-50%) rotate(-26deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-card--cunext .event-card__photo::before,
+  .event-card--cunext .event-card__photo::after { animation: none; }
+}
