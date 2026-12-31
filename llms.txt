@@ -28,6 +28,7 @@
 - [Home](https://thespottedjames.com/): what Spotted is and what's on tonight
 - [Events](https://thespottedjames.com/events.html): this week's nights and specials
 - [Drinks](https://thespottedjames.com/drinks.html): drink specials and happy hour
+- [Merch](https://thespottedjames.com/merch.html): four shirts, $35 each, reserved online and paid for at pickup
 - [Private parties](https://thespottedjames.com/parties.html): group bookings, VIP sections and full buyouts, quoted within 24 hours
 - [About and FAQ](https://thespottedjames.com/about.html): who Spotted is for, plus common questions
 - [Directions](https://thespottedjames.com/directions.html): address, map and hours

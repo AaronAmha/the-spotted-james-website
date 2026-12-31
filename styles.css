@@ -305,10 +305,10 @@ button { font-family: inherit; cursor: pointer; }
 .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* Narrow desktop / zoomed-in browser (up to 1240px, leaving room for a
+/* Narrow desktop / zoomed-in browser (up to 1300px, leaving room for a
    Windows scrollbar): the full menu is tight here, so pull
    everything in a little and keep each link on one line. */
-@media (min-width: 881px) and (max-width: 1240px) {
+@media (min-width: 881px) and (max-width: 1300px) {
   .nav { padding: 12px 20px; gap: 14px; }
   .nav__brand { gap: 10px; }
   .nav__brand-mark { width: 56px; height: 56px; }
@@ -317,8 +317,8 @@ button { font-family: inherit; cursor: pointer; }
   .nav__menu a, .nav__cta { white-space: nowrap; }
   .nav__cta { letter-spacing: 0.14em; padding: 10px 12px; }
 }
-/* the tightest desktop widths, with eight menu items */
-@media (min-width: 881px) and (max-width: 1000px) {
+/* the tightest desktop widths, with nine menu items */
+@media (min-width: 881px) and (max-width: 1080px) {
   .nav { padding: 12px 16px; gap: 10px; }
   .nav__menu { gap: 11px; letter-spacing: 0.08em; }
   .nav__cta { letter-spacing: 0.1em; padding: 10px; }
@@ -3326,6 +3326,13 @@ body.has-action-bar .email-toast { bottom: calc(72px + env(safe-area-inset-botto
   .home-pool__photo { min-height: 0; aspect-ratio: 16 / 9; }
   .home-pool__copy { padding: 22px; }
 }
+
+/* merch band on the home page; the copy panel reuses .home-pool__copy */
+.home-merch { display: grid; grid-template-columns: 1fr 1.9fr; gap: 16px; margin-top: 16px; }
+.home-merch__shirts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.home-merch__shirts img { width: 100%; height: 100%; aspect-ratio: 480 / 672; object-fit: cover; border-radius: var(--radius-sm); }
+@media (max-width: 900px) { .home-merch { grid-template-columns: 1fr; } .home-merch__shirts { order: -1; } }
+@media (max-width: 560px) { .home-merch__shirts { grid-template-columns: 1fr 1fr; } }
 
 .event-card__pool {
   display: inline-block; margin: 2px 0 8px;
