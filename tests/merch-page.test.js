@@ -51,7 +51,7 @@ for (const width of [390, 1280]) {
     assert.equal(await page.getByText('Reserve My Order').isVisible(), false);
     const text = await page.innerText('body');
     assert.match(text, /Pay online, then pick it up at the bar\./);
-    assert.match(text, /Any sales tax is shown before you pay\./);
+    assert.match(text, /Sales tax is included\./);
     assert.doesNotMatch(text, /Pay when you grab it|Pay at the bar/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
     assert.deepEqual(page.errors, []);

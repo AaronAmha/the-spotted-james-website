@@ -8,7 +8,8 @@ in Script Properties (step 3).
 
 ## 1. Ask Shift4 for access
 
-Ask your Shift4 rep:
+Email Shift4's API support team at **apisupport@shift4.com** (the address on
+their developer Support page) with your business name and merchant ID:
 
 > I want to create payment links through your REST API for my own merchant
 > account. How do I get a Client GUID, and is certification needed? Which
@@ -39,7 +40,7 @@ Properties**, and add:
 | `INTERFACE_NAME` | From Shift4 |
 | `COMPANY_NAME` | From Shift4 |
 | `ORDER_EMAIL` | Where paid orders should be emailed |
-| `TAX` | Your sales tax rate as a decimal (5% would be `0.05`), or the word `included` if $35 already includes tax. Check the rate with your bookkeeper. |
+| `TAX` | The word `included`, because the $35 price already includes sales tax. |
 | `SHIFT4_AUTH_TOKEN` | Add this last. Your Lighthouse Transaction Manager Account Administrator makes it. It works once and expires within days. |
 
 ## 4. Connect and start the timer
@@ -64,7 +65,7 @@ Properties**, and add:
 
 ## 6. Try it for real
 
-1. Buy one shirt. Check the total and tax on Shift4's page, the pickup number
+1. Buy one shirt. Check that Shift4's page says $35, the pickup number
    on the site, the email, and that the Sheet row says `paid`.
 2. Buy another and close the page right after paying. The email should arrive
    within about 5 minutes.
@@ -98,6 +99,9 @@ Open the message and read the line that starts "Merch orders need a look."
   alone, because the script relies on them. Type in "Picked up" when a guest
   collects, and keep any notes to the right of it. Don't fill a whole column
   with checkboxes, or new orders land below them.
-- **Sales tax:** Shift4 shows merch tax as an ordinary line, not as tax. Use
-  the Tax column in the Sheet for your bookkeeping.
+- **Sales tax:** the $35 price includes it, so guests pay exactly $35 and the
+  Tax column in the Sheet says 0. Your bookkeeper works out the tax portion from
+  the Total column. Neither Shift4 nor the Sheet does that for you.
+- **If you ever add tax on top instead:** set `TAX` to the rate as a decimal (5%
+  would be `0.05`), and change "Sales tax is included." in `merch.html`.
 - **Turn it off:** set `PAY_URL` back to empty. The old button returns.
