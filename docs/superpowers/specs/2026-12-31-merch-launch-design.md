@@ -14,7 +14,8 @@ and the menu.
 
 ## Non-goals
 - No online payment and no shipping. Pay at the bar at pickup.
-- "I Support Your Bad Decisions" isn't for sale until the bar says so.
+- "I Support Your Bad Decisions" isn't for sale until the bar says so. (It did, on
+  January 1, 2027. See "Lineup change" at the end.)
 
 ## Anti-goals
 - No made-up facts. Off the page until confirmed: best seller, printed in
@@ -56,3 +57,15 @@ photos replace them by overwriting the files in `assets/merch/`.
 - Sizes as already listed: Big Dill XS to 2XL; the others S to 2XL; Great Taste
   2XL sold out. Real counts still to come from the bar.
 - Hours Mon-Thu 6PM-2AM, Fri-Sun 4PM-2AM. 21+ with valid ID.
+
+## Lineup change, January 1, 2027
+
+The bar sent new pictures, front and back, of four shirts. They replace the
+shirts and pictures above:
+
+- Bad Decisions (black), Nice Rack (green), Your Mom (black), Big Dill (black).
+- You've Been Spotted and Great Taste come off the page. The bar's original
+  pictures of them stay in `assets/merch/` (`03_*`, `04_*`).
+- "Embroidered" is gone from the descriptions: the new pictures don't show it.
+- Still to confirm with the bar: sizes for Bad Decisions and Your Mom (S to 2XL
+  for now, like Nice Rack) and that all four are $35.

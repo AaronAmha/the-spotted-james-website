@@ -40,10 +40,10 @@ test('a price sent by the browser is ignored', () => {
   assert.equal(gs.priceOrder_([{ id: 'big-dill-tee', size: 'M', qty: 1, price: 1, cents: 1 }], 'included').totalCents, 3500);
 });
 
-test('a sold-out size is named, so the guest knows what to remove', () => {
+test('a size we do not have is named, so the guest knows what to remove', () => {
   assert.throws(
-    () => gs.priceOrder_([{ id: 'great-taste-tee', size: '2XL', qty: 1 }], 'included'),
-    (e) => e.guest === true && /Great Taste Tee in 2XL/.test(e.message));
+    () => gs.priceOrder_([{ id: 'pool-hall-tee', size: 'XS', qty: 1 }], 'included'),
+    (e) => e.guest === true && /Nice Rack Tee in XS/.test(e.message));
 });
 
 for (const qty of [0, -1, 1.5, 100, 'x', null]) {

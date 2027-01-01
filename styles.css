@@ -3330,7 +3330,7 @@ body.has-action-bar .email-toast { bottom: calc(72px + env(safe-area-inset-botto
 /* merch band on the home page; the copy panel reuses .home-pool__copy */
 .home-merch { display: grid; grid-template-columns: 1fr 1.9fr; gap: 16px; margin-top: 16px; }
 .home-merch__shirts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.home-merch__shirts img { width: 100%; height: 100%; aspect-ratio: 480 / 672; object-fit: cover; border-radius: var(--radius-sm); }
+.home-merch__shirts img { width: 100%; height: 100%; aspect-ratio: 9 / 10; object-fit: cover; border-radius: var(--radius-sm); }
 @media (max-width: 900px) { .home-merch { grid-template-columns: 1fr; } .home-merch__shirts { order: -1; } }
 @media (max-width: 560px) { .home-merch__shirts { grid-template-columns: 1fr 1fr; } }
 

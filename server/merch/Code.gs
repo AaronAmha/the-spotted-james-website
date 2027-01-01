@@ -14,10 +14,10 @@
 /* What we sell. Keep it the same as merch.html: a price or a sold-out size has
    to change in both places. (tests/merch-pricing.test.js checks they match.) */
 var CATALOG = {
-  'big-dill-tee':     { name: 'Big Dill Tee',            cents: 3500, sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] },
-  'pool-hall-tee':    { name: 'Nice Rack Tee',           cents: 3500, sizes: ['S', 'M', 'L', 'XL', '2XL'] },
-  'been-spotted-tee': { name: "You've Been Spotted Tee", cents: 3500, sizes: ['S', 'M', 'L', 'XL', '2XL'] },
-  'great-taste-tee':  { name: 'Great Taste Tee',         cents: 3500, sizes: ['S', 'M', 'L', 'XL'] }
+  'bad-decisions-tee': { name: 'Bad Decisions Tee', cents: 3500, sizes: ['S', 'M', 'L', 'XL', '2XL'] },
+  'pool-hall-tee':     { name: 'Nice Rack Tee',     cents: 3500, sizes: ['S', 'M', 'L', 'XL', '2XL'] },
+  'your-mom-tee':      { name: 'Your Mom Tee',      cents: 3500, sizes: ['S', 'M', 'L', 'XL', '2XL'] },
+  'big-dill-tee':      { name: 'Big Dill Tee',      cents: 3500, sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] }
 };
 
 /* The bag on merch.html stops at 10 of one shirt and size. */
