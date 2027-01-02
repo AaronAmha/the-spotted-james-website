@@ -268,72 +268,6 @@
     color: var(--dim);
   }
 
-  /* ---------- LIST FORM ---------- */
-
-  .list-form { margin: 0; }
-
-  .list-form label {
-    display: block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    margin: 0 0 12px;
-  }
-
-  .list-form input[type="text"] {
-    width: 100%;
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    color: var(--fg);
-    font: inherit;
-    font-size: 18px;
-    padding: 8px 0 10px;
-    outline: none;
-    transition: border-color .2s;
-    -webkit-appearance: none;
-            appearance: none;
-  }
-  .list-form input::placeholder { color: rgba(255,255,255,.28); }
-  .list-form input:focus { border-bottom-color: var(--fg); }
-  .list-form.has-error input[type="text"] { border-bottom-color: var(--red); }
-
-  .err { margin: 8px 0 0; font-size: 13px; color: var(--red); }
-  .err:empty { display: none; }
-
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-  button[type="submit"] {
-    display: block;
-    width: 100%;
-    margin-top: 28px;
-    padding: 20px 24px;
-    border: 0;
-    border-radius: 0;
-    background: var(--red);
-    color: #000;
-    font-family: var(--stencil);
-    font-size: 30px;
-    letter-spacing: .08em;
-    cursor: pointer;
-    transition: background .15s;
-    -webkit-appearance: none;
-            appearance: none;
-  }
-  button[type="submit"]:hover { background: var(--fg); }
-  button[type="submit"]:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
-  button[type="submit"][disabled] { opacity: .5; cursor: progress; }
-
-  .done {
-    margin: 0;
-    font-family: var(--stencil);
-    font-size: clamp(36px, 11vw, 60px);
-    line-height: 1;
-  }
-  .done:focus { outline: none; }
-
   /* ---------- THE NIGHT ---------- */
 
   .night p {
@@ -409,32 +343,6 @@
       <span class="kicker" id="lineup-h">Lineup</span>
       <ul class="lineup" id="lineup-list"></ul>
       <p class="caption">Revealed weekly.</p>
-    </div>
-  </section>
-
-  <section id="list" aria-labelledby="list-h">
-    <div class="wrap">
-      <h2 id="list-h">GET ON<br />THE LIST</h2>
-      <div style="height:40px"></div>
-
-      <!-- Form endpoint: Web3Forms, same key as the main site's contact form. Entries arrive by email. -->
-      <form class="list-form" id="list-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <input type="hidden" name="access_key" value="63626f14-3b8c-4067-8fdb-90b2c3025fb1" />
-        <input type="hidden" name="subject" value="CU.NT list signup" />
-        <input type="hidden" name="from_name" value="thespottedjames.com/cunt list" />
-        <!-- Honeypot spam trap (must stay unchecked) -->
-        <input type="checkbox" id="f-botcheck" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-        <label for="f-contact">Email or phone</label>
-        <input type="text" id="f-contact" name="contact" required autocomplete="email"
-               autocapitalize="none" spellcheck="false" aria-describedby="e-contact" />
-        <p class="err" id="e-contact" aria-live="polite"></p>
-
-        <button type="submit">LOCK IN.</button>
-        <p class="err" id="e-form" role="alert"></p>
-      </form>
-
-      <p class="done" id="done" tabindex="-1" hidden>You're on it.</p>
     </div>
   </section>
 
@@ -588,62 +496,6 @@ var LINEUP = [
 
   tick();
   setInterval(tick, 1000);
-})();
-
-/* ---------- list signup ---------- */
-(function () {
-  var form = document.getElementById("list-form");
-  var input = document.getElementById("f-contact");
-  var err = document.getElementById("e-contact");
-  var formErr = document.getElementById("e-form");
-  var done = document.getElementById("done");
-  var btn = form.querySelector('button[type="submit"]');
-
-  function check() {
-    var v = input.value.trim();
-    var msg = "";
-    if (!v) msg = "Need an email or phone number.";
-    else if (v.indexOf("@") !== -1) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = "That email doesn't look right.";
-    } else {
-      var digits = v.replace(/\D/g, "");
-      if (!/^[\d\s()+.\-]+$/.test(v) || digits.length < 10 || digits.length > 15) msg = "That number doesn't look right.";
-    }
-    form.classList.toggle("has-error", !!msg);
-    err.textContent = msg;
-    return !msg;
-  }
-
-  input.addEventListener("input", function () { if (form.classList.contains("has-error")) check(); });
-
-  function showDone() {
-    form.hidden = true;
-    done.hidden = false;
-    done.focus();
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    formErr.textContent = "";
-    if (!check()) { input.focus(); return; }
-    if (document.getElementById('f-botcheck').checked) { showDone(); return; }
-
-    btn.disabled = true;
-    fetch(form.getAttribute("action"), {
-      method: "POST",
-      body: new FormData(form),
-      headers: { "Accept": "application/json" }
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (json) {
-        if (!res.ok || json.success === false) throw new Error("HTTP " + res.status);
-      });
-    }).then(function () {
-      showDone();
-    }).catch(function () {
-      btn.disabled = false;
-      formErr.textContent = "Didn't go through. Try again in a minute.";
-    });
-  });
 })();
 </script>
 </body>
