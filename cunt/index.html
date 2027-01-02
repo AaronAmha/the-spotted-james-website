@@ -208,15 +208,7 @@
     color: var(--fg);
   }
 
-  /* ---------- LINEUP ---------- */
-
-  .lineup {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 14px;
-  }
+  /* ---------- THE DJ ---------- */
 
   .card {
     border: 1px solid var(--line);
@@ -250,8 +242,9 @@
     clip-path: polygon(0 6%, 4% 0, 97% 3%, 100% 14%, 99% 92%, 95% 100%, 2% 96%, 0 85%);
   }
 
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+
   .tag {
-    align-self: flex-start;
     padding: 6px 10px;
     border: 1px solid var(--red);
     background: var(--red);
@@ -308,7 +301,6 @@
 
   @media (min-width: 720px) {
     .brand { top: 40px; }
-    .lineup { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -338,10 +330,14 @@
 
 <main>
 
-  <section id="lineup" aria-labelledby="lineup-h">
+  <section id="dj" aria-labelledby="dj-h">
     <div class="wrap">
-      <span class="kicker" id="lineup-h">Lineup</span>
-      <ul class="lineup" id="lineup-list"></ul>
+      <span class="kicker" id="dj-h">The DJ</span>
+      <div class="card">
+        <div class="card__file"><span>ONE DJ</span><span id="dj-status">CLASSIFIED</span></div>
+        <div class="card__name" id="dj-name"><span class="redact" style="width:78%" role="img" aria-label="Name not revealed yet"></span></div>
+        <ul class="tags" aria-label="What they play"><li class="tag">Dubstep</li><li class="tag">Techno</li><li class="tag">Tech House</li><li class="tag">Dub</li></ul>
+      </div>
       <p class="caption">Revealed weekly.</p>
     </div>
   </section>
@@ -378,14 +374,9 @@
 // Set it to null to hide the countdown.
 var LAUNCH = "2027-01-05T22:30";
 
-// LINEUP — to reveal a DJ, replace null with their name in quotes,
-// e.g.  { name: "DJ SOMEBODY", genre: "Dubstep" },
-var LINEUP = [
-  { name: null, genre: "Dubstep" },
-  { name: null, genre: "Techno" },
-  { name: null, genre: "Tech House" },
-  { name: null, genre: "Dub" }
-];
+// THE DJ. One DJ plays the whole night. To reveal them, replace null with
+// their name in quotes, e.g.  var DJ = "DJ SOMEBODY";  Back to null hides it again.
+var DJ = null;
 
 /* ===================================================================== */
 
@@ -393,39 +384,11 @@ var LINEUP = [
   var TZ = "America/Denver";
   var NIGHT_HOURS = 3.5; // how long "ON NOW." shows after doors
 
-  /* ---------- lineup ---------- */
-  var list = document.getElementById("lineup-list");
-  var barWidths = ["78%", "62%", "86%", "54%"];
-  LINEUP.forEach(function (dj, i) {
-    var li = document.createElement("li");
-    li.className = "card";
-
-    var file = document.createElement("div");
-    file.className = "card__file";
-    file.innerHTML = "<span>ACT 0" + (i + 1) + "</span><span>" + (dj.name ? "CLEARED" : "CLASSIFIED") + "</span>";
-
-    var name = document.createElement("div");
-    name.className = "card__name";
-    if (dj.name) {
-      name.textContent = dj.name;
-    } else {
-      var bar = document.createElement("span");
-      bar.className = "redact";
-      bar.style.width = barWidths[i % barWidths.length];
-      bar.setAttribute("role", "img");
-      bar.setAttribute("aria-label", "Name redacted");
-      name.appendChild(bar);
-    }
-
-    var tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = dj.genre;
-
-    li.appendChild(file);
-    li.appendChild(name);
-    li.appendChild(tag);
-    list.appendChild(li);
-  });
+  /* ---------- the DJ ---------- */
+  if (DJ) {
+    document.getElementById("dj-name").textContent = DJ;
+    document.getElementById("dj-status").textContent = "CLEARED";
+  }
 
   /* ---------- countdown ----------
      LAUNCH is read as Boulder time regardless of the visitor's time zone.
